@@ -1,0 +1,90 @@
+{
+  "executed_at_utc": "2026-11-29T19:14:08.141374+00:00",
+  "platform": "Windows",
+  "python": "3.13.17",
+  "status": "passed",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "--test"
+      ],
+      "exit_code": 0,
+      "log": "evidence/checks/node-tests.log",
+      "log_sha256": "ae3eaf98beb671fed5ee1717060bf16639ba42f774165405eff16707815fe52c"
+    },
+    {
+      "command": [
+        "npm.cmd",
+        "run",
+        "check"
+      ],
+      "exit_code": 0,
+      "log": "evidence/checks/syntax.log",
+      "log_sha256": "065b1326c922dec1dd610f140d7004be3deda40c31ff5ba97fef235ded03abc1"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/reference-fixture.mjs"
+      ],
+      "exit_code": 0,
+      "log": "evidence/checks/fixture.log",
+      "log_sha256": "55ed32f7646817f89415c16440bc6091bf84bce28f80c1e3c90b9fa56ed08459"
+    },
+    {
+      "command": [
+        "python",
+        "scripts/verify_reference.py"
+      ],
+      "exit_code": 0,
+      "log": "evidence/checks/independent-reference.log",
+      "log_sha256": "611bc45084ac222ec8cb66725a99e52132c32adf00173dedde165e019bd2948a"
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log": "evidence/checks/python-tests.log",
+      "log_sha256": "34eadc10719660818f21c4fa41163f550167765bd70e8e9ce086f3b4ef29bf63"
+    }
+  ],
+  "source_stable_during_checks": true,
+  "source_sha256": {
+    ".github/workflows/test.yml": "c749c657ece621a7b6bbe0eecea24eb4ebb854a24c0e4f5c92f24efe4e9eccf8",
+    "app.js": "29fd0b10998872d5dbace23793812c262dd76369973acac76450ce488bc565a4",
+    "arm.js": "ecef8c229d99f718edcf04973ffb28763b3f14c3f4a26c0d504989fcafed0442",
+    "core.js": "15f24e37081ba44e94ec5b00db2e1b1aa09c204cecfe472b1056cbf29287aa02",
+    "index.html": "e5c1dde3e4a7ce1293aa203b7147d9904b599c73fbbccd54608413560178a4ec",
+    "legacy/app.js": "8dff09426ca01c96f4c7df945b8e786525d2b8fd77072d108f7db6fbab76bc79",
+    "legacy/core.js": "15f24e37081ba44e94ec5b00db2e1b1aa09c204cecfe472b1056cbf29287aa02",
+    "legacy/index.html": "d562bca712b7003b0f2103f98febda7e36a8e349e3cab0bf01b00515404ba54d",
+    "legacy/style.css": "dd4d4ff437ca74c8fec5e33346c21f5adb73221b8c1b37a0a7ba872c4936e934",
+    "legacy/worker.js": "dd524e712cfd72216edc05200e40fa228bced1d6b6d9155e01a8bfffbb4494b4",
+    "motion.js": "31c23edb97b0d6aee1be54ca4bfca9376896b12f2b804d6620dc2ccaf8338a28",
+    "package-lock.json": "cdec0f7fc94aa23cbd86255eb0f695e330ec178a4167215adf6813122195a100",
+    "package.json": "fc4043d97110613e096ab08a61c1dd82e00a999b1fd7007d14742aced65fce0a",
+    "run.py": "05bd92f2df0a7ecee795dd0ecd56a5da7b35287d02e9e9e9634eb6889fd3fedb",
+    "scene.js": "2601439657d196f9dba12f5a4af7ea0faf799f9d614586aa2c1b9222ad5592a9",
+    "scripts/graphics-entry.js": "b452cde395f489febdb8dcb819a1cd56ced195c04b54b92b38e614a77e02d0bc",
+    "scripts/reference-fixture.mjs": "06954b1a67c056ea2956d8f353c462f0db4e807b687e9e03872e5955bcba2735",
+    "scripts/validate.py": "4595e0fdb59e83411ebce1872ad870ed6415f2364171a0e0fec42a2bbc5e4ab0",
+    "scripts/verify_reference.py": "b7916dcc74ba1bb0f8f118e62456c7e555f3da25afa8e62c3b866c26c476b116",
+    "style.css": "b372746619cc8d6691f87aa0e1d42e29370bcd5526741589f710d9a85f5f8b2e",
+    "tests/arm.test.js": "274ac75ad9c3b24bbd2f80dbc06b8a61196e985a17492d6bfe9d640d9ab88485",
+    "tests/core.test.js": "ff7be1cc43713c02030da4ab7c6f35cf1ab2844c8e82446d3bcf39975f7bef35",
+    "tests/test_reference.py": "c9b16356396fc65d5233d068cec6c634fada7b67ecacb67175116a6e5f592bce",
+    "tests/test_server.py": "8d729eea301193c12bdb5e1796716e5306977d9c080af07c0459aa3e697abde9",
+    "vendor/graphics.js": "86a852f22bf981c8f025b4c23c1e860f9cac24b01af2046f7d1f19975091b4d1",
+    "worker.js": "6cbbf671fabbcb134e64740f4cefc2d31bb2783b67dd4da8d7295456e7e92d99"
+  },
+  "source_hash_policy": "UTF-8 source bytes normalized from CRLF to LF",
+  "browser_scope": "Separate actual CUA review; this script does not execute browser interactions."
+}

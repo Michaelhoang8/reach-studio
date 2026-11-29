@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.ttf binary
+assets/fonts/*-OFL.txt -text -whitespace
+vendor/graphics.js linguist-generated=true -whitespace
+vendor/THREE-LICENSE.txt -text -whitespace
+vendor/graphics.js.LEGAL.txt -text -whitespace

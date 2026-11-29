@@ -8,6 +8,12 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 ASSETS = {'/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'),
           '/app.js': ('app.js', 'text/javascript'), '/core.js': ('core.js', 'text/javascript')}
+for name in ('arm.js', 'motion.js', 'scene.js', 'vendor/graphics.js'):
+    ASSETS['/' + name] = (name, 'text/javascript')
+ASSETS['/assets/fonts/Archivo.ttf'] = ('assets/fonts/Archivo.ttf', 'font/ttf')
+ASSETS['/legacy/'] = ('legacy/index.html', 'text/html')
+for name, mime in [('app.js', 'text/javascript'), ('core.js', 'text/javascript'), ('worker.js', 'text/javascript'), ('style.css', 'text/css')]:
+    ASSETS['/legacy/' + name] = ('legacy/' + name, mime)
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -5,218 +5,294 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="A planar robotics studio for joint-limited inverse kinematics, starting-pose comparisons, and Jacobian inspection."
+      content="A nominal six-axis robot study with inverse kinematics, bounded joint trajectories and inspectable replay."
     />
-    <title>Reach Studio</title>
+    <title>Reach Studio — Motion studies</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
-    <header>
-      <div class="brand">
-        <span aria-hidden="true">⌁</span> REACH<span class="studio"
-          >STUDIO</span
-        >
-      </div>
-
-      <div class="header-actions">
-        <button id="example">Three-link study</button
-        ><button id="trap">The straight-arm trap</button
-        ><button id="open">Open</button><button id="save" disabled>Save</button
-        ><input id="file" type="file" accept=".json,application/json" hidden />
-      </div>
+    <header class="masthead">
+      <a href="/" class="wordmark">reach</a>
+      <nav aria-label="Workspace actions">
+        <a href="/legacy/">Planar tool</a><button id="open">Open study</button
+        ><button id="export" disabled>Export evidence</button
+        ><input type="file" id="file" accept=".json" hidden />
+      </nav>
     </header>
     <main>
-      <div class="workbench">
-        <aside>
-          <div class="section-title">
-            <h1>Arm configuration</h1>
-            <p>Planar inverse kinematics</p>
+      <section class="workcell" aria-label="Robot workspace">
+        <div class="model-panel">
+          <div class="model-caption">
+            <div>
+              <p class="eyebrow">NOMINAL MODEL</p>
+              <h1>UR5e<span>6 axes</span></h1>
+            </div>
+            <button id="image" title="Save model image">Save image</button>
           </div>
-          <form id="controls">
-            <div class="label-row">
-              <h2>01 / Target</h2>
-              <span>length units</span>
-            </div>
-            <div class="pair">
-              <label
-                >X<input
-                  id="target-x"
-                  type="number"
-                  min="-800"
-                  max="800"
-                  step="any"
-                  required /></label
-              ><label
-                >Y<input
-                  id="target-y"
-                  type="number"
-                  min="-800"
-                  max="800"
-                  step="any"
-                  required
-              /></label>
-            </div>
-            <p class="hint">
-              Click the drawing to place a target. Arrow keys move it by 5;
-              Shift + arrow by 1.
-            </p>
-            <div class="label-row">
-              <h2>02 / The arm</h2>
-              <span
-                ><button
-                  id="remove"
-                  type="button"
-                  aria-label="Remove last link"
-                >
-                  −</button
-                ><button id="add" type="button" aria-label="Add link">
-                  +
-                </button></span
-              >
-            </div>
-            <div id="links"></div>
-            <details>
-              <summary>Joint limits & solver settings</summary>
-              <p class="hint">
-                Angles are relative to the preceding link, in degrees. Equal
-                limits lock a joint.
-              </p>
-              <div id="limits"></div>
-              <div class="pair">
+          <div id="viewport"></div>
+          <p id="graphics-error" role="alert" hidden></p>
+          <div class="view-tools" aria-label="Camera views">
+            <button data-view="perspective" aria-pressed="true">3D</button
+            ><button data-view="front" aria-pressed="false">Front</button
+            ><button data-view="top" aria-pressed="false">Top</button
+            ><span>Drag to orbit · wheel to zoom</span>
+          </div>
+          <div class="coordinate-strip">
+            <span>FLANGE / m</span><output id="coordinates">—</output
+            ><span id="pose-label">Joint pose</span>
+          </div>
+        </div>
+        <aside class="console">
+          <div class="console-heading">
+            <span class="small-cross" aria-hidden="true">✳</span>
+            <h2>Pose control</h2>
+            <span id="calculation-state">READY</span>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="Control mode">
+            <button
+              role="tab"
+              aria-selected="true"
+              aria-controls="target-panel"
+              id="target-tab"
+            >
+              Cartesian</button
+            ><button
+              role="tab"
+              aria-selected="false"
+              aria-controls="joints-panel"
+              id="joints-tab"
+            >
+              Joints
+            </button>
+          </div>
+          <section
+            id="target-panel"
+            role="tabpanel"
+            aria-labelledby="target-tab"
+          >
+            <form id="target-form">
+              <div class="form-title">
+                <h3>Target position</h3>
+                <span>metres</span>
+              </div>
+              <div class="triple">
                 <label
-                  >Position tolerance<input
-                    id="tolerance"
+                  >X<input
+                    name="x"
                     type="number"
-                    min="0.0001"
-                    max="5"
                     step="any"
+                    min="-3"
+                    max="3"
                     required /></label
                 ><label
-                  >Maximum sweeps<input
-                    id="iterations"
+                  >Y<input
+                    name="y"
                     type="number"
-                    min="1"
-                    max="500"
-                    step="1"
+                    step="any"
+                    min="-3"
+                    max="3"
+                    required /></label
+                ><label
+                  >Z<input
+                    name="z"
+                    type="number"
+                    step="any"
+                    min="-3"
+                    max="3"
                     required
                 /></label>
               </div>
-            </details>
-            <button class="primary" id="solve" type="submit">
-              Solve from four poses <span>↗</span>
+              <div class="form-title">
+                <h3>Flange orientation</h3>
+                <span>degrees</span>
+              </div>
+              <div class="triple">
+                <label
+                  >Roll<input
+                    name="roll"
+                    type="number"
+                    step="any"
+                    min="-360"
+                    max="360"
+                    required /></label
+                ><label
+                  >Pitch<input
+                    name="pitch"
+                    type="number"
+                    step="any"
+                    min="-360"
+                    max="360"
+                    required /></label
+                ><label
+                  >Yaw<input
+                    name="yaw"
+                    type="number"
+                    step="any"
+                    min="-360"
+                    max="360"
+                    required
+                /></label>
+              </div>
+              <div class="presets">
+                <button type="button" data-target="reach">Reach</button
+                ><button type="button" data-target="cross">Cross</button
+                ><button type="button" data-target="outside">
+                  Outside range
+                </button>
+              </div>
+              <button type="submit" class="primary" id="solve">
+                Solve pose
+              </button>
+            </form>
+            <div class="solver-summary">
+              <span>LAST SOLVE / POSITION ERROR</span
+              ><strong id="position-error">—<small>mm</small></strong>
+              <div>
+                <span id="solver-outcome">Awaiting a solve</span
+                ><span id="orientation-error">—</span>
+              </div>
+              <svg
+                id="solver-trace"
+                viewBox="0 0 280 44"
+                aria-label="Solver weighted residual by iteration"
+                role="img"
+              ></svg>
+            </div>
+            <button id="add-pose" class="secondary" disabled>
+              Add solved pose to sequence
             </button>
-            <p id="status" role="status" aria-live="polite">
-              Preparing the arm…
+          </section>
+          <section
+            id="joints-panel"
+            role="tabpanel"
+            aria-labelledby="joints-tab"
+            hidden
+          >
+            <div id="joint-controls"></div>
+            <button id="home" class="secondary">Home pose</button>
+            <p class="subtle">
+              These sliders preview a pose. They do not create a motion plan.
             </p>
-            <p id="error" role="alert"></p>
-          </form>
-          <div class="small-note">
-            Position only. No collision, dynamics, or hardware control.
-          </div>
+          </section>
+          <p id="status" role="status" aria-live="polite">
+            Nominal geometry loaded.
+          </p>
+          <p id="error" role="alert"></p>
+          <button id="cancel" hidden>Cancel calculation</button>
+          <details class="limits">
+            <summary>Joint intervals & numerical detail</summary>
+            <p>
+              Study bounds in degrees. Equal endpoints lock a joint. Start pose
+              must be within every interval.
+            </p>
+            <div id="joint-limits"></div>
+            <dl id="solver-detail"></dl>
+          </details>
         </aside>
-        <section class="canvas-panel" aria-label="Arm workspace">
-          <div class="canvas-top">
-            <span id="run-label">YOUR POSE</span
-            ><label
-              ><input id="show-mobility" type="checkbox" /> Velocity
-              ellipse</label
-            >
+      </section>
+      <section class="sequence" aria-labelledby="sequence-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">JOINT SPACE</p>
+            <h2 id="sequence-title">
+              Motion sequence<span id="waypoint-count"></span>
+            </h2>
           </div>
-          <svg
-            id="scene"
-            viewBox="0 0 840 520"
+          <div class="sequence-actions">
+            <button id="demo">Load example</button
+            ><button id="clear">Reset to home</button>
+          </div>
+        </div>
+        <div id="waypoints" class="waypoints"></div>
+        <div class="planning">
+          <label
+            >Speed limit <span>rad/s</span
+            ><input
+              id="speed"
+              type="number"
+              value="0.6"
+              min=".1"
+              max="2"
+              step="any" /></label
+          ><label
+            >Acceleration <span>rad/s²</span
+            ><input
+              id="acceleration"
+              type="number"
+              value="1.2"
+              min=".1"
+              max="4"
+              step="any" /></label
+          ><label class="check"
+            ><input type="checkbox" id="obstacle" /> Show keep-out sphere</label
+          ><button class="plan-button" id="plan">Calculate trajectory</button>
+        </div>
+        <div class="motion-results" id="motion-results" hidden>
+          <div class="plot-heading">
+            <span>JOINT ANGLE / degrees</span>
+            <div id="joint-legend"></div>
+            <strong id="duration">—</strong>
+          </div>
+          <div
+            class="trajectory-scroll"
             tabindex="0"
-            role="application"
-            aria-label="Arm drawing. Click to set target; arrow keys move target by five units, Shift arrows by one."
-          ></svg>
-          <div class="canvas-legend">
-            <span><i class="orange"></i> arm</span
-            ><span><i class="white"></i> target</span
-            ><span><i class="gray"></i> initial pose / tip trail</span>
-          </div>
-          <div class="readout">
-            <div><span>Tip error</span><strong id="tip-error">—</strong></div>
-            <div>
-              <span>Solver outcome</span><strong id="outcome">—</strong>
-            </div>
-            <div>
-              <span>Replay sweep</span><strong id="iteration">—</strong>
-            </div>
+            role="region"
+            aria-label="Scrollable joint trajectory chart"
+          >
+            <svg
+              id="trajectory"
+              viewBox="0 0 1100 180"
+              role="img"
+              aria-label="Joint angle trajectories"
+            ></svg>
           </div>
           <div class="transport">
-            <button id="play" aria-label="Play solver replay" disabled>
-              ▶</button
+            <button id="play" aria-label="Play motion replay">▶</button
             ><input
+              id="scrub"
               type="range"
-              id="step"
               min="0"
-              max="0"
+              max="1000"
               value="0"
-              aria-label="Solver sweep"
-              disabled
-            /><button id="end" disabled>Final pose</button
-            ><button id="use-pose" disabled>Use as start</button>
+              aria-label="Motion replay time"
+            /><output id="time">0.00 s</output
+            ><button id="csv">Export CSV</button>
           </div>
-          <p class="reach-note" id="reach-note"></p>
-        </section>
-      </div>
-      <section class="alternatives">
-        <div>
-          <h2>Starting poses</h2>
-          <p>Tip error by sweep · each plot uses its own scale.</p>
+          <div class="motion-verdict">
+            <span id="plan-verdict"></span><span id="peak-values"></span>
+          </div>
         </div>
-        <div id="runs"></div>
+        <details class="method">
+          <summary>Model, method & verification</summary>
+          <p>
+            Nominal UR5e dimensions from Universal Robots. The six-axis solver
+            uses a weighted orientation residual and damped least squares.
+            Quintic joint interpolation stops at every waypoint; duration
+            follows analytic speed and acceleration bounds. Keep-out checks
+            sample approximate link capsules against one sphere. They exclude
+            self-collision and do not certify continuous clearance.
+          </p>
+          <p>
+            This is a software study, with no robot connection or calibrated
+            hardware model.
+            <a
+              href="https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/"
+              >Manufacturer parameters</a
+            >
+            ·
+            <a href="https://github.com/Michaelhoang8/reach-studio"
+              >Code & verification</a
+            >
+          </p>
+        </details>
       </section>
-      <details class="analysis">
-        <summary>Inspect the geometry & solver evidence</summary>
-        <div class="analysis-grid">
-          <section>
-            <h2>At the inspected sweep</h2>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Joint</th>
-                    <th>Angle</th>
-                    <th>Jₓ / rad</th>
-                    <th>Jᵧ / rad</th>
-                  </tr>
-                </thead>
-                <tbody id="joint-data"></tbody>
-              </table>
-            </div>
-          </section>
-          <section>
-            <h2>Local mobility</h2>
-            <p id="mobility"></p>
-            <p>
-              The velocity ellipse maps unit-norm joint rates in radians per
-              second through the position Jacobian. Its drawing is normalized to
-              a fixed major axis; its shape shows directional imbalance, not an
-              absolute speed scale. Joint-limit restrictions are not included in
-              this unconstrained differential diagnostic.
-            </p>
-          </section>
-        </div>
-        <p>
-          CCD visits joints from tip to base. Each update minimizes tip distance
-          over that joint’s permitted interval with other angles fixed. Ten
-          sweeps with improvement at most 10⁻¹⁰ units report a plateau; this
-          does not prove the target is impossible. The radial reach annulus
-          ignores joint limits. A tolerance hit is a position result, not a
-          collision-free motion plan.
-        </p>
-        <div class="exports">
-          <button id="evidence" disabled>Evidence JSON</button
-          ><button id="csv" disabled>Replay CSV</button
-          ><button id="svg" disabled>Drawing SVG</button>
-        </div>
-      </details>
-      <footer>
-        <span>REACH STUDIO / PLANAR ROBOTICS</span
-        ><span>CCD / position only</span>
-      </footer>
     </main>
+    <footer>
+      <span>REACH STUDIO</span
+      ><span
+        >Nominal kinematics · local computation · no hardware connection</span
+      >
+    </footer>
   </body>
 </html>

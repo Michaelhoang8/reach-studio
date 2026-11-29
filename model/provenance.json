@@ -1,0 +1,33 @@
+{
+  "id": "ur5e-nominal-dh",
+  "convention": "Standard DH: Rz(q) Tz(d) Tx(a) Rx(alpha). Metres and radians; frame6 is the flange, with no added tool offset.",
+  "source": "https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/",
+  "verified_on": "2026-11-29",
+  "parameters": {
+    "a": [
+      0,
+      -0.425,
+      -0.3922,
+      0,
+      0,
+      0
+    ],
+    "d": [
+      0.1625,
+      0,
+      0,
+      0.1333,
+      0.0997,
+      0.0996
+    ],
+    "alpha": [
+      1.5707963267948966,
+      0,
+      0,
+      1.5707963267948966,
+      -1.5707963267948966,
+      0
+    ]
+  },
+  "boundary": "Nominal manufacturer dimensions; no individual-arm calibration. Procedural visual link envelopes are illustrative, not vendor CAD or certified collision geometry."
+}

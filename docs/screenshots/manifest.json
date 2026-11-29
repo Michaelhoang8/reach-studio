@@ -1,0 +1,93 @@
+{
+  "captured_on": "2026-11-29",
+  "review_recorded_at": "2026-11-29T19:15:42.102864+00:00",
+  "origin": "http://127.0.0.1:8897/",
+  "method": "Original JPEG bytes from CUA browser review of the working app; no compositing or editing. keep-out.jpg uses a full-page browser capture.",
+  "requested_viewports": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ]
+  },
+  "images": [
+    {
+      "path": "docs/screenshots/solve.jpg",
+      "description": "Actual rounded Reach preset, converged in 5 updates from home: 0.002908 mm position residual and 0.000102 degrees orientation residual.",
+      "width": 1425,
+      "height": 990,
+      "sha256": "eae35cdcf8ad1dc396287f5fcf0c61bbc07f3b3e5ab2622be8a9ba87624bfbe1"
+    },
+    {
+      "path": "docs/screenshots/trajectory.jpg",
+      "description": "Default three-waypoint trajectory: 399 samples, 3.971415478191356 seconds, analytic velocity/acceleration limits.",
+      "width": 1425,
+      "height": 990,
+      "sha256": "b78fe40ed3785bcec173d1b67cffd548f3d005f2aa843c58d94aed960d37d58c"
+    },
+    {
+      "path": "docs/screenshots/workcell.jpg",
+      "description": "Actual replay endpoint with optional keep-out sphere visible; right console retains the earlier inverse-solve result.",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "e798e5229a84710e8ea70b6d950fb19f1b8c9681549aa2bbdcbf019b5494124a"
+    },
+    {
+      "path": "docs/screenshots/keep-out.jpg",
+      "description": "Full-page actual study with sphere enabled and minimum sampled clearance approximately -73.6 mm.",
+      "width": 1425,
+      "height": 1800,
+      "sha256": "00c5b88998809cc85e016f225ae90d23f0a6f2ec8640e712dfa89eeab65dc976"
+    },
+    {
+      "path": "docs/screenshots/unreachable.jpg",
+      "description": "Actual outside-range solve from replay endpoint, iteration limit, 993.0 mm residual; no global feasibility claim.",
+      "width": 1425,
+      "height": 990,
+      "sha256": "3d6e69a55cfbb91c5922501cb840172c6f8ede72389771d9ed807c06428d9601"
+    },
+    {
+      "path": "docs/screenshots/mobile.jpg",
+      "description": "Actual default 399-sample study at a 390 x 844 requested viewport, 375 px document width; Cartesian inputs retain the prior outside-range target independently of the loaded trajectory.",
+      "width": 375,
+      "height": 812,
+      "sha256": "fe24ec12361093d48aa3f1b19a08858c1e23373e91c68cef8a28c9ce83247e46"
+    }
+  ],
+  "checks": [
+    "Successful solve from home; all inputs accepted by native form validation.",
+    "Default trajectory: 399 samples and 3.971415478191356 s.",
+    "Sphere-enabled trajectory reports sampled overlap; disabled checking has null clearance.",
+    "Replay End key updates pose/time to 3.97 s.",
+    "Outside-range target reports iteration-limit and keeps add-pose disabled.",
+    "One-pose draft, 0.7 rad/s speed and enabled sphere retained after reload.",
+    "Downloaded JSON imported through native file chooser; inputs recomputed to 399 samples.",
+    "Exported JSON study SHA-256 verified with Node JSON serialization; all 399 CSV rows exactly match JSON q/velocity/acceleration/time.",
+    "Mobile document 375 px wide at 390 px viewport; no horizontal document overflow.",
+    "No browser warning/error logs during reviewed workflows."
+  ],
+  "downloads": [
+    {
+      "path": "evidence/browser-evidence.json",
+      "sha256": "7bf7c46305b49d4ba3c33d0da7388d043da0b4d0faeb19d2340fb303e803a396"
+    },
+    {
+      "path": "evidence/browser-trajectory.csv",
+      "sha256": "b5e6013ccb800763dadfe9ca1ce32ae172ea1f2d406418e380bb47238ba29c89"
+    }
+  ],
+  "post_capture_copy_changes": [],
+  "recording": "No local recording claimed.",
+  "capture_source_sha256": {
+    "index.html": "e5c1dde3e4a7ce1293aa203b7147d9904b599c73fbbccd54608413560178a4ec",
+    "style.css": "b372746619cc8d6691f87aa0e1d42e29370bcd5526741589f710d9a85f5f8b2e",
+    "app.js": "29fd0b10998872d5dbace23793812c262dd76369973acac76450ce488bc565a4",
+    "scene.js": "2601439657d196f9dba12f5a4af7ea0faf799f9d614586aa2c1b9222ad5592a9",
+    "arm.js": "ecef8c229d99f718edcf04973ffb28763b3f14c3f4a26c0d504989fcafed0442",
+    "motion.js": "31c23edb97b0d6aee1be54ca4bfca9376896b12f2b804d6620dc2ccaf8338a28",
+    "worker.js": "6cbbf671fabbcb134e64740f4cefc2d31bb2783b67dd4da8d7295456e7e92d99"
+  }
+}

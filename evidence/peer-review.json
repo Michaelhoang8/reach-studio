@@ -1,0 +1,40 @@
+{
+  "reviewed_at": "2026-11-29",
+  "reviewer": "detection_engineering peer agent",
+  "scope": "Read-only numerical review of reach-studio arm.js/motion.js. No application files modified and no browser interaction.",
+  "outcome": "Pass within documented nominal, local-IK and sampled-geometry scope after two fixes.",
+  "checks": {
+    "independent_rodrigues_reconstruction_cases": 2400,
+    "rotation_cases": "Exact pi, near pi, tiny and ordinary angles with deterministic random axes",
+    "max_rotation_matrix_absolute_error": 2.9154796000151195e-8,
+    "independent_central_jacobian_poses": 100,
+    "max_jacobian_absolute_error": 2.2339685656902475e-10,
+    "rpy_matrix_roundtrips_including_gimbal_lock": 500,
+    "max_rpy_roundtrip_matrix_absolute_error": 6.38378239159465e-16,
+    "numpy_weighted_jacobian_svd_cases": 100,
+    "max_singular_value_absolute_error": 2.6306105731233043e-14,
+    "independent_reachable_ik_targets": 100,
+    "ik_converged": 100,
+    "accepted_cost_monotonic_all": true,
+    "joint_bounds_all": true,
+    "max_ik_position_error_metres": 0.00009905420951402975,
+    "max_ik_orientation_error_radians": 0.00014513330030108116,
+    "dense_quintic_max_speed": 0.6000000000000001,
+    "configured_speed_limit": 0.6,
+    "dense_quintic_max_acceleration": 1.1999977195341873,
+    "configured_acceleration_limit": 1.2,
+    "existing_node_tests_after_fixes": 20,
+    "existing_node_tests_passed": 20
+  },
+  "findings_resolved_by_owner": [
+    {"finding": "Disabled obstacle evaluation was labelled sampled-clear while minClearance was null.", "resolution": "Owner changed status to not-evaluated; peer inspected final source and reran tests."},
+    {"finding": "Sample budget omitted the first endpoint when checking the first segment.", "resolution": "Owner includes the first endpoint in admission count; peer inspected final source and reran tests."}
+  ],
+  "limits": [
+    "Weighted DLS uses a local model with line search; convergence on these nearby reachable targets is not global reachability proof.",
+    "Nominal DH parameters are not calibrated hardware.",
+    "Sampled capsule/sphere clearance is not continuous collision detection, self-collision checking or a safety certificate.",
+    "Near-pi rotation reconstruction has ordinary floating-point error; measured maximum is recorded rather than exact equality claimed.",
+    "No robot hardware or physical-device browser evidence reviewed."
+  ]
+}

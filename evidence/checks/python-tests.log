@@ -1,0 +1,45 @@
+test_complete_retained_fixture_passes_independent_math (test_reference.ReferenceContractTests.test_complete_retained_fixture_passes_independent_math) ... ok
+test_deleted_inverse_cases_cannot_pass_vacuously (test_reference.ReferenceContractTests.test_deleted_inverse_cases_cannot_pass_vacuously) ... ok
+test_disabled_collision_check_cannot_claim_clearance (test_reference.ReferenceContractTests.test_disabled_collision_check_cannot_claim_clearance) ... ok
+test_finite_wrong_numerical_outputs_are_not_only_shape_checked (test_reference.ReferenceContractTests.test_finite_wrong_numerical_outputs_are_not_only_shape_checked) ... ok
+test_json_rejects_duplicate_keys_and_nonstandard_numbers (test_reference.ReferenceContractTests.test_json_rejects_duplicate_keys_and_nonstandard_numbers) ... ok
+test_method_and_source_metadata_cannot_be_substituted (test_reference.ReferenceContractTests.test_method_and_source_metadata_cannot_be_substituted) ... ok
+test_nonfinite_values_fail_before_max_can_hide_nan (test_reference.ReferenceContractTests.test_nonfinite_values_fail_before_max_can_hide_nan) ... ok
+test_orientation_cannot_be_replaced_by_position_only_success (test_reference.ReferenceContractTests.test_orientation_cannot_be_replaced_by_position_only_success) ... ok
+test_partial_or_duplicated_pose_population_fails (test_reference.ReferenceContractTests.test_partial_or_duplicated_pose_population_fails) ... ok
+test_partial_sample_grid_does_not_pass_a_loose_minimum (test_reference.ReferenceContractTests.test_partial_sample_grid_does_not_pass_a_loose_minimum) ... ok
+test_partial_trace_or_false_residual_is_rejected (test_reference.ReferenceContractTests.test_partial_trace_or_false_residual_is_rejected) ... ok
+test_seed_and_exact_input_generation_are_enforced (test_reference.ReferenceContractTests.test_seed_and_exact_input_generation_are_enforced) ... ok
+test_time_segment_and_duration_boundaries_are_exact (test_reference.ReferenceContractTests.test_time_segment_and_duration_boundaries_are_exact) ... ok
+test_wrong_shapes_and_numeric_coercion_fail (test_reference.ReferenceContractTests.test_wrong_shapes_and_numeric_coercion_fail) ... ok
+test_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 13:14:07] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /core.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /arm.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /scene.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /vendor/graphics.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /assets/fonts/Archivo.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/core.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /../run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /%2e%2e/run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /node_modules/three/build/three.module.js HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /package-lock.json HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /scripts/verify_reference.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /evidence/numerical-fixture.json HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /model/provenance.json HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /vendor/../../run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET / HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 13:14:07] "GET / HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.493s
+
+OK

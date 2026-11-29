@@ -1,0 +1,2 @@
+npm notice run reach-studio@2.0.0 check
+npm notice run node --check arm.js && node --check motion.js && node --check app.js && node --check scene.js && node --check worker.js

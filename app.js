@@ -1,580 +1,571 @@
-import { example, trap, validate } from "./core.js";
+import {
+  HOME,
+  DEFAULT_LIMITS,
+  fk,
+  matrixPose,
+  poseMatrix,
+  validateJoints,
+} from "./arm.js";
+import { defaultStudy, validateStudy, stateAt } from "./motion.js";
+import { createScene } from "./scene.js";
+
 const $ = (id) => document.getElementById(id),
-  worker = new Worker("./worker.js", { type: "module" });
-let result = null,
-  request = 0,
-  ready = false,
-  selected = 0,
-  step = 0,
-  timer = null,
-  viewTransform = null;
-function stop() {
-  if (timer) clearInterval(timer);
-  timer = null;
+  degrees = (x) => (x * 180) / Math.PI,
+  radians = (x) => (x * Math.PI) / 180;
+const colors = [
+  "#a74936",
+  "#8d6b36",
+  "#316b6d",
+  "#7b5385",
+  "#5268a2",
+  "#947e66",
+];
+let q = [...HOME],
+  study = defaultStudy(),
+  solution = null,
+  plan = null,
+  worker = null,
+  generation = 0,
+  playing = false,
+  playStart = 0,
+  playOffset = 0;
+let scene;
+try {
+  scene = createScene($("viewport"));
+} catch (error) {
+  $("graphics-error").hidden = false;
+  $("graphics-error").textContent =
+    "WebGL 2 is unavailable. Numerical calculations remain usable; the 3D view needs a browser with WebGL 2.";
+  $("image").disabled = true;
+}
+function setStatus(message) {
+  $("status").textContent = message;
+}
+function stopPlayback() {
+  playing = false;
   $("play").textContent = "▶";
-  $("play").setAttribute("aria-label", "Play solver replay");
+  $("play").setAttribute("aria-label", "Play motion replay");
 }
-function enable(value) {
-  ready = value;
-  $("use-pose").disabled = !value;
-  for (const id of ["save", "evidence", "csv", "svg", "play", "step", "end"])
-    $(id).disabled = !value;
-  document.querySelector(".canvas-panel").classList.toggle("stale", !value);
+function stopCalculation() {
+  generation++;
+  worker?.terminate();
+  worker = null;
+  $("cancel").hidden = true;
+  $("solve").disabled = false;
+  $("plan").disabled = false;
+  $("calculation-state").textContent = "READY";
 }
-function dirty() {
-  request++;
-  stop();
-  enable(false);
-  $("status").textContent = "Draft edited. Solve to apply the new arm.";
+function invalidateSolution() {
+  stopCalculation();
+  solution = null;
+  $("add-pose").disabled = true;
+  $("position-error").innerHTML = "—<small>mm</small>";
+  $("orientation-error").textContent = "—";
+  $("solver-outcome").textContent = "Target or seed changed";
+  $("solver-trace").replaceChildren();
+  $("solver-detail").replaceChildren();
+}
+function invalidatePlan() {
+  stopCalculation();
+  stopPlayback();
+  plan = null;
+  $("motion-results").hidden = true;
+  $("export").disabled = true;
+  scene?.setTrail([]);
+}
+function showPose(values, label = "Joint pose") {
+  q = [...values];
+  const k = fk(q);
+  scene?.setPose(q);
+  $("coordinates").textContent = k.position
+    .map((x) => x.toFixed(4))
+    .join(" / ");
+  $("pose-label").textContent = label;
+  document.querySelectorAll("[data-joint]").forEach((input) => {
+    const i = Number(input.dataset.joint);
+    input.value = degrees(q[i]);
+    $("joint-" + i).value = degrees(q[i]).toFixed(1) + "°";
+  });
+}
+function targetInputs() {
+  const form = $("target-form");
+  return {
+    xyz: ["x", "y", "z"].map((name) => Number(form.elements[name].value)),
+    rpy: ["roll", "pitch", "yaw"].map((name) =>
+      radians(Number(form.elements[name].value)),
+    ),
+  };
+}
+function fillTarget(pose) {
+  const form = $("target-form");
+  ["x", "y", "z"].forEach(
+    (name, i) => (form.elements[name].value = pose.xyz[i].toFixed(5)),
+  );
+  ["roll", "pitch", "yaw"].forEach(
+    (name, i) => (form.elements[name].value = degrees(pose.rpy[i]).toFixed(4)),
+  );
+  scene?.setTarget(poseMatrix(targetInputs().xyz, targetInputs().rpy));
+}
+function readLimits() {
+  return Array.from({ length: 6 }, (_, i) => [
+    radians(Number($("min-" + i).value)),
+    radians(Number($("max-" + i).value)),
+  ]);
+}
+function syncLimits() {
+  study.limits.forEach((limit, i) => {
+    $("min-" + i).value = degrees(limit[0]);
+    $("max-" + i).value = degrees(limit[1]);
+  });
+}
+function saveDraft() {
+  try {
+    study = validateStudy(readStudy(), true);
+  } catch {
+    setStatus(
+      "Some draft settings are invalid. The last valid draft remains saved.",
+    );
+    return;
+  }
+  try {
+    localStorage.setItem("reach-study-v2", JSON.stringify(study));
+  } catch {
+    setStatus(
+      "Study is usable, but browser storage is unavailable. Export evidence to keep it.",
+    );
+  }
+}
+function waypoints() {
+  $("waypoint-count").textContent =
+    `${study.waypoints.length} ${study.waypoints.length === 1 ? "POSE" : "POSES"}`;
+  $("waypoints").innerHTML = study.waypoints
+    .map(
+      (values, i) =>
+        `<article class="waypoint"><span>${String(i + 1).padStart(2, "0")}</span><strong>${i === 0 ? "Start pose" : "Waypoint " + i}</strong><code>${values
+          .slice(0, 3)
+          .map((x) => degrees(x).toFixed(1) + "°")
+          .join(" / ")}<br>${values
+          .slice(3)
+          .map((x) => degrees(x).toFixed(1) + "°")
+          .join(
+            " / ",
+          )}</code>${study.waypoints.length > 1 ? `<button data-remove="${i}" aria-label="Remove pose ${i + 1}">×</button>` : ""}</article>`,
+    )
+    .join("");
+  document.querySelectorAll("[data-remove]").forEach(
+    (button) =>
+      (button.onclick = () => {
+        invalidatePlan();
+        study.waypoints.splice(Number(button.dataset.remove), 1);
+        waypoints();
+        saveDraft();
+        setStatus("Sequence changed. Calculate its trajectory.");
+      }),
+  );
+}
+function calculate(kind, input) {
+  stopCalculation();
+  stopPlayback();
   $("error").textContent = "";
-}
-function field(id, label, value, min, max) {
-  const wrap = document.createElement("label");
-  wrap.textContent = label;
-  const input = document.createElement("input");
-  Object.assign(input, {
-    id,
-    type: "number",
-    value,
-    min,
-    max,
-    step: "any",
-    required: true,
-  });
-  input.oninput = dirty;
-  wrap.append(input);
-  return wrap;
-}
-function setStudy(m) {
-  $("target-x").value = m.target.x;
-  $("target-y").value = m.target.y;
-  $("tolerance").value = m.tolerance;
-  $("iterations").value = m.iterations;
-  $("links").replaceChildren();
-  $("limits").replaceChildren();
-  m.links.forEach((l, i) => {
-    const row = document.createElement("div");
-    row.className = "link-row";
-    const num = document.createElement("span");
-    num.className = "link-number";
-    num.textContent = String(i + 1).padStart(2, "0");
-    row.append(
-      num,
-      field("length-" + i, "Length " + (i + 1), l.length, 5, 100),
-      field("angle-" + i, "Start angle " + (i + 1), l.angle, -180, 180),
-    );
-    $("links").append(row);
-    const limits = document.createElement("div");
-    limits.className = "limit-row";
-    const n = document.createElement("span");
-    n.textContent = "J" + (i + 1);
-    limits.append(
-      n,
-      field("min-" + i, "Minimum " + (i + 1), l.min, -180, 180),
-      field("max-" + i, "Maximum " + (i + 1), l.max, -180, 180),
-    );
-    $("limits").append(limits);
-  });
-  $("add").disabled = m.links.length >= 8;
-  $("remove").disabled = m.links.length <= 2;
-}
-function number(id) {
-  if ($(id).value.trim() === "") throw Error("Fill in every numerical field.");
-  return Number($(id).value);
-}
-function model() {
-  const n = $("links").children.length;
-  return validate({
-    format: "reach-studio-v1",
-    links: Array.from({ length: n }, (_, i) => ({
-      length: number("length-" + i),
-      angle: number("angle-" + i),
-      min: number("min-" + i),
-      max: number("max-" + i),
-    })),
-    target: { x: number("target-x"), y: number("target-y") },
-    tolerance: number("tolerance"),
-    iterations: number("iterations"),
-  });
-}
-function run() {
-  try {
-    const m = model();
-    stop();
-    enable(false);
-    $("error").textContent = "";
-    $("status").textContent = "Comparing four starting poses…";
-    worker.postMessage({ id: ++request, model: m });
-  } catch (e) {
-    enable(false);
-    $("error").textContent = e.message;
-    $("status").textContent = "Previous geometry is unchanged.";
-  }
-}
-worker.onmessage = ({ data }) => {
-  if (data.id !== request) return;
-  if (data.error) {
-    $("error").textContent = data.error;
-    return;
-  }
-  result = data.result;
-  selected = result.best;
-  step = result.runs[selected].snapshots.length - 1;
-  enable(true);
-  $("status").textContent =
-    result.runs.filter((r) => r.status === "reached").length +
-    " of 4 starts reached tolerance.";
-  renderRuns();
-  render();
-};
-worker.onerror = () => {
-  enable(false);
-  $("error").textContent = "The solver worker stopped. Reload to restart it.";
-};
-function renderRuns() {
-  const focusRun = document.activeElement?.dataset.run;
-  $("runs").replaceChildren();
-  result.runs.forEach((run, i) => {
-    const b = document.createElement("button");
-    b.setAttribute("aria-pressed", i === selected);
-    b.dataset.run = i;
-    const name = document.createElement("span");
-    name.textContent =
-      run.name + (i === result.best ? " · lowest final error" : "");
-    const error = document.createElement("strong");
-    error.textContent = run.snapshots.at(-1).error.toFixed(4) + " units";
-    const meta = document.createElement("small");
-    meta.textContent =
-      run.status + " / " + (run.snapshots.length - 1) + " sweeps";
-    const plot = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    plot.setAttribute("viewBox", "0 0 240 46");
-    plot.setAttribute("aria-hidden", "true");
-    plot.classList.add("convergence");
-    const maximum = Math.max(...run.snapshots.map((s) => s.error), 1e-12);
-    const path = document.createElementNS(plot.namespaceURI, "polyline");
-    path.setAttribute(
-      "points",
-      run.snapshots
-        .map(
-          (s, j) =>
-            `${2 + (236 * j) / Math.max(1, run.snapshots.length - 1)},${42 - (38 * s.error) / maximum}`,
-        )
-        .join(" "),
-    );
-    path.setAttribute("fill", "none");
-    path.setAttribute("stroke", "currentColor");
-    path.setAttribute("stroke-width", "1.6");
-    plot.append(path);
-    b.append(name, error, plot, meta);
-    b.onclick = () => {
-      stop();
-      selected = i;
-      step = run.snapshots.length - 1;
-      renderRuns();
-      render();
-    };
-    $("runs").append(b);
-  });
-  if (focusRun)
-    document
-      .querySelector(`[data-run="${focusRun}"]`)
-      ?.focus({ preventScroll: true });
-}
-function render() {
-  if (!result) return;
-  const run = result.runs[selected],
-    s = run.snapshots[step];
-  $("run-label").textContent = run.name.toUpperCase();
-  $("tip-error").textContent = s.error.toFixed(4);
-  $("outcome").textContent =
-    step === run.snapshots.length - 1 ? run.status : "in progress";
-  $("iteration").textContent = step + " / " + (run.snapshots.length - 1);
-  $("step").max = run.snapshots.length - 1;
-  $("step").value = step;
-  const reach = result.radialReach;
-  $("reach-note").textContent = reach.outside
-    ? "Outside the unconstrained radial reach. Minimum possible error ≥ " +
-      reach.errorLowerBound.toFixed(3) +
-      " units."
-    : "Inside the unconstrained radial reach. Joint limits and local solver behavior may still prevent convergence.";
-  const radius =
-      Math.max(
-        reach.outer,
-        Math.abs(result.model.target.x),
-        Math.abs(result.model.target.y),
-        50,
-      ) * 1.14,
-    scale = 230 / radius,
-    cx = 420,
-    cy = 260;
-  viewTransform = { radius, scale, cx, cy };
-  const x = (v) => cx + v * scale,
-    y = (v) => cy - v * scale;
-  let svg =
-    "<title>Arm pose at sweep " +
-    step +
-    ". Tip error " +
-    s.error.toFixed(4) +
-    ' units.</title><defs><linearGradient id="arm-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdbac"/><stop offset=".48" stop-color="#f7ad68"/><stop offset="1" stop-color="#cb6b37"/></linearGradient></defs>';
-  for (let i = -2; i <= 2; i++) {
-    const offset = (i * radius) / 2;
-    svg +=
-      '<line x1="' +
-      x(-radius) +
-      '" y1="' +
-      y(offset) +
-      '" x2="' +
-      x(radius) +
-      '" y2="' +
-      y(offset) +
-      '" stroke="#293235"/><line x1="' +
-      x(offset) +
-      '" y1="' +
-      y(-radius) +
-      '" x2="' +
-      x(offset) +
-      '" y2="' +
-      y(radius) +
-      '" stroke="#293235"/>';
-    if (i !== 0)
-      svg +=
-        '<text x="' +
-        (x(offset) + 4) +
-        '" y="' +
-        (cy + 15) +
-        '">' +
-        offset.toFixed(0) +
-        "</text>";
-  }
-  svg +=
-    '<circle cx="' +
-    cx +
-    '" cy="' +
-    cy +
-    '" r="' +
-    reach.outer * scale +
-    '" fill="none" stroke="#42504f" stroke-dasharray="3 5"/>';
-  if (reach.inner > 0)
-    svg +=
-      '<circle cx="' +
-      cx +
-      '" cy="' +
-      cy +
-      '" r="' +
-      reach.inner * scale +
-      '" fill="#242a2c" stroke="#42504f" stroke-dasharray="3 5"/>';
-  const points = (ps) => ps.map((p) => x(p.x) + "," + y(p.y)).join(" ");
-  svg +=
-    '<polyline points="' +
-    points(run.snapshots[0].points) +
-    '" fill="none" stroke="#62706b" stroke-width="8" stroke-linecap="round" opacity=".2"/>';
-  svg +=
-    '<polyline points="' +
-    points(run.snapshots.slice(0, step + 1).map((t) => t.points.at(-1))) +
-    '" fill="none" stroke="#8c9a90" stroke-width="1.5" stroke-dasharray="2 4"/>';
-  const tip = s.points.at(-1),
-    target = result.model.target;
-  if ($("show-mobility").checked) {
-    const [major, minor] = s.mobility.singularValues,
-      angle = (-s.mobility.orientationRadians * 180) / Math.PI;
-    if (minor <= major * 1e-12) {
-      const dx = 40 * Math.cos(s.mobility.orientationRadians),
-        dy = -40 * Math.sin(s.mobility.orientationRadians);
-      svg +=
-        '<line x1="' +
-        (x(tip.x) - dx) +
-        '" y1="' +
-        (y(tip.y) - dy) +
-        '" x2="' +
-        (x(tip.x) + dx) +
-        '" y2="' +
-        (y(tip.y) + dy) +
-        '" stroke="#91bfad" stroke-width="1.2"/>';
-    } else
-      svg +=
-        '<ellipse cx="' +
-        x(tip.x) +
-        '" cy="' +
-        y(tip.y) +
-        '" rx="40" ry="' +
-        (major > 0 ? (40 * minor) / major : 0) +
-        '" transform="rotate(' +
-        angle +
-        " " +
-        x(tip.x) +
-        " " +
-        y(tip.y) +
-        ')" fill="#91bfad22" stroke="#91bfad" stroke-width="1.2"/>';
-  }
-  svg +=
-    '<line x1="' +
-    x(tip.x) +
-    '" y1="' +
-    y(tip.y) +
-    '" x2="' +
-    x(target.x) +
-    '" y2="' +
-    y(target.y) +
-    '" stroke="#bcb5a9" stroke-dasharray="3 4"/>';
-  svg +=
-    '<polyline class="arm" points="' +
-    points(s.points) +
-    '" fill="none" stroke="url(#arm-metal)" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>';
-  s.points.forEach((p, i) => {
-    svg +=
-      '<circle cx="' +
-      x(p.x) +
-      '" cy="' +
-      y(p.y) +
-      '" r="' +
-      (i === 0 ? 10 : 6) +
-      '" fill="#171b1d" stroke="#efa064" stroke-width="2"/>';
-    if (i < s.angles.length)
-      svg +=
-        '<text x="' +
-        (x(p.x) + 13) +
-        '" y="' +
-        (y(p.y) + 18) +
-        '">J' +
-        (i + 1) +
-        "</text>";
-  });
-  svg +=
-    '<circle cx="' +
-    x(target.x) +
-    '" cy="' +
-    y(target.y) +
-    '" r="11" class="target-ring" fill="none" stroke="#e5e7df" stroke-width="1.3"/><path d="M ' +
-    (x(target.x) - 17) +
-    " " +
-    y(target.y) +
-    " h 9 M " +
-    (x(target.x) + 8) +
-    " " +
-    y(target.y) +
-    " h 9 M " +
-    x(target.x) +
-    " " +
-    (y(target.y) - 17) +
-    " v 9 M " +
-    x(target.x) +
-    " " +
-    (y(target.y) + 8) +
-    ' v 9" stroke="#e5e7df"/><text x="' +
-    (x(target.x) + 19) +
-    '" y="' +
-    (y(target.y) - 13) +
-    '">' +
-    target.x.toFixed(1) +
-    ", " +
-    target.y.toFixed(1) +
-    '</text><text x="' +
-    (cx + 13) +
-    '" y="' +
-    (cy - 13) +
-    '">BASE / 0, 0</text>';
-  $("scene").innerHTML = svg;
-  $("joint-data").replaceChildren();
-  s.angles.forEach((a, i) => {
-    const row = document.createElement("tr");
-    for (const v of [
-      "J" + (i + 1),
-      a.toFixed(3) + "°",
-      ...s.mobility.columns[i].map((v) => v.toFixed(3)),
-    ]) {
-      const cell = document.createElement("td");
-      cell.textContent = v;
-      row.append(cell);
-    }
-    $("joint-data").append(row);
-  });
-  $("mobility").textContent =
-    "Singular values " +
-    s.mobility.singularValues.map((v) => v.toFixed(3)).join(" / ") +
-    ". Condition ratio " +
-    (s.mobility.condition === null
-      ? "singular or numerically singular"
-      : s.mobility.condition.toFixed(3)) +
-    ". Area factor " +
-    s.mobility.areaFactor.toFixed(3) +
-    ".";
-}
-function moveTarget(x, y) {
-  try {
-    model();
-    $("target-x").value = Math.max(-800, Math.min(800, x)).toFixed(1);
-    $("target-y").value = Math.max(-800, Math.min(800, y)).toFixed(1);
-    run();
-  } catch (e) {
-    $("error").textContent = e.message;
-  }
-}
-$("scene").onclick = (e) => {
-  if (!viewTransform) return;
-  const point = $("scene").createSVGPoint();
-  point.x = e.clientX;
-  point.y = e.clientY;
-  const p = point.matrixTransform($("scene").getScreenCTM().inverse()),
-    t = viewTransform;
-  moveTarget((p.x - t.cx) / t.scale, (t.cy - p.y) / t.scale);
-};
-$("scene").onkeydown = (e) => {
-  const delta = e.shiftKey ? 1 : 5,
-    moves = {
-      ArrowLeft: [-delta, 0],
-      ArrowRight: [delta, 0],
-      ArrowUp: [0, delta],
-      ArrowDown: [0, -delta],
-    };
-  if (moves[e.key]) {
-    e.preventDefault();
-    moveTarget(
-      Number($("target-x").value) + moves[e.key][0],
-      Number($("target-y").value) + moves[e.key][1],
-    );
-  }
-};
-$("controls").onsubmit = (e) => {
-  e.preventDefault();
-  run();
-};
-for (const id of ["target-x", "target-y", "tolerance", "iterations"])
-  $(id).oninput = dirty;
-for (const [id, fn] of [
-  ["example", example],
-  ["trap", trap],
-])
-  $(id).onclick = () => {
-    setStudy(fn());
-    run();
-  };
-for (const [id, add] of [
-  ["add", true],
-  ["remove", false],
-])
-  $(id).onclick = () => {
-    try {
-      const m = model();
-      if (add && m.links.length < 8)
-        m.links.push({ length: 40, angle: 20, min: -150, max: 150 });
-      else if (!add && m.links.length > 2) m.links.pop();
-      setStudy(m);
-      dirty();
-    } catch (e) {
-      $("error").textContent = e.message;
-    }
-  };
-$("show-mobility").onchange = render;
-$("use-pose").onclick = () => {
-  if (!ready) return;
-  const m = structuredClone(result.model),
-    pose = result.runs[selected].snapshots[step];
-  m.links.forEach((link, i) => (link.angle = pose.angles[i]));
-  setStudy(m);
-  run();
-};
-$("step").oninput = () => {
-  stop();
-  step = Number($("step").value);
-  render();
-};
-$("end").onclick = () => {
-  stop();
-  step = result.runs[selected].snapshots.length - 1;
-  render();
-};
-$("play").onclick = () => {
-  if (timer) {
-    stop();
-    return;
-  }
-  const end = result.runs[selected].snapshots.length - 1;
-  if (step >= end) step = 0;
-  render();
-  if (end === 0) return;
-  $("play").textContent = "Ⅱ";
-  $("play").setAttribute("aria-label", "Pause solver replay");
-  timer = setInterval(() => {
-    if (step >= end) {
-      stop();
+  const id = generation,
+    current = new Worker("./worker.js", { type: "module" });
+  worker = current;
+  $("cancel").hidden = false;
+  $("solve").disabled = $("plan").disabled = true;
+  $("calculation-state").textContent =
+    kind === "solve" ? "SOLVING" : "PLANNING";
+  current.onmessage = ({ data }) => {
+    if (worker !== current || data.id !== generation) return;
+    current.terminate();
+    worker = null;
+    $("cancel").hidden = true;
+    $("solve").disabled = $("plan").disabled = false;
+    $("calculation-state").textContent = "READY";
+    if (data.error) {
+      $("error").textContent = data.error;
+      setStatus("Calculation rejected. Inputs remain editable.");
       return;
     }
-    step++;
-    render();
-  }, 180);
-};
-function download(name, text, type = "application/json") {
-  const url = URL.createObjectURL(new Blob([text], { type })),
+    if (kind === "solve") renderSolution(data.result);
+    else renderPlan(data.result);
+  };
+  current.onerror = () => {
+    if (worker !== current) return;
+    stopCalculation();
+    $("error").textContent =
+      "The calculation worker failed. Inputs are retained; try again.";
+  };
+  current.postMessage({ id, kind, input });
+}
+function renderSolution(result) {
+  solution = result;
+  showPose(result.q, "Solver result");
+  $("position-error").innerHTML =
+    (result.positionError * 1000).toPrecision(4) + "<small>mm</small>";
+  $("orientation-error").textContent =
+    degrees(result.orientationError).toPrecision(3) + "° orientation";
+  $("solver-outcome").textContent =
+    result.status === "converged"
+      ? "Reached tolerance"
+      : result.status === "stationary"
+        ? "Local stationary point"
+        : "Iteration limit";
+  const values = result.trace.map((s) => Math.log10(Math.max(s.cost, 1e-18))),
+    hi = Math.max(...values),
+    lo = Math.min(...values),
+    points = values
+      .map(
+        (v, i) =>
+          `${4 + (i * 272) / Math.max(1, values.length - 1)},${40 - (36 * (v - lo)) / (hi - lo || 1)}`,
+      )
+      .join(" ");
+  $("solver-trace").innerHTML =
+    `<path d="M4 40H276" stroke="#654a52"/><polyline points="${points}" stroke="#edb59c" stroke-width="1.5" fill="none"/>`;
+  $("solver-detail").innerHTML =
+    `<dt>Updates</dt><dd>${result.trace.length - 1}</dd><dt>Weighted σ min</dt><dd>${result.singularValues.at(-1).toExponential(3)}</dd><dt>Condition ratio</dt><dd>${result.condition === null ? "Singular" : result.condition.toFixed(2)}</dd><dt>Orientation weight</dt><dd>0.2 m/rad</dd>`;
+  $("add-pose").disabled =
+    result.status !== "converged" || study.waypoints.length >= 16;
+  setStatus(
+    result.status === "converged"
+      ? `Converged in ${result.trace.length - 1} updates. Add the pose to build a motion sequence.`
+      : "Local result only. Failure to converge does not prove the target is impossible.",
+  );
+}
+function renderPlan(result) {
+  plan = result;
+  study = result.study;
+  saveDraft();
+  $("motion-results").hidden = false;
+  $("export").disabled = false;
+  $("duration").textContent = plan.duration.toFixed(2) + " s";
+  const all = plan.samples.flatMap((s) => s.q.map(degrees)),
+    lo = Math.floor(Math.min(...all) / 30) * 30,
+    hi = Math.ceil(Math.max(...all) / 30) * 30,
+    range = hi - lo || 60;
+  let svg = "";
+  for (let i = 0; i <= 4; i++) {
+    const value = lo + (range * i) / 4,
+      y = 160 - i * 35;
+    svg += `<path d="M40 ${y}H1090" stroke="#d7cfc1"/><text x="30" y="${y + 3}" text-anchor="end" font-size="9" fill="#8c7f6d">${value.toFixed(0)}</text>`;
+  }
+  for (let joint = 0; joint < 6; joint++) {
+    const stride = Math.max(1, Math.floor(plan.samples.length / 1200));
+    const subset = plan.samples.filter((_, i) => i % stride === 0);
+    if (subset.at(-1) !== plan.samples.at(-1)) subset.push(plan.samples.at(-1));
+    const points = subset
+      .map(
+        (s) =>
+          `${40 + (1050 * s.time) / plan.duration},${160 - (140 * (degrees(s.q[joint]) - lo)) / range}`,
+      )
+      .join(" ");
+    svg += `<polyline fill="none" stroke="${colors[joint]}" stroke-width="1.8" points="${points}"/>`;
+  }
+  svg +=
+    '<path id="playhead" d="M40 12V167" stroke="#34232b" stroke-dasharray="3 3"/>';
+  $("trajectory").innerHTML = svg;
+  $("plan-verdict").className =
+    plan.status === "sampled-overlap" ? "overlap" : "";
+  $("plan-verdict").textContent =
+    plan.minClearance === null
+      ? "Keep-out check disabled"
+      : `${plan.status === "sampled-overlap" ? "SAMPLED OVERLAP" : "Sampled clearance"} · ${(plan.minClearance * 1000).toFixed(1)} mm`;
+  $("peak-values").textContent =
+    `Peak ${Math.max(...plan.segments.map((s) => s.peakSpeed)).toFixed(3)} rad/s · ${Math.max(...plan.segments.map((s) => s.peakAcceleration)).toFixed(3)} rad/s²`;
+  scene?.setTrail(
+    plan.samples
+      .filter(
+        (_, i) => i % Math.max(1, Math.floor(plan.samples.length / 500)) === 0,
+      )
+      .map((s) => fk(s.q).position),
+  );
+  $("scrub").value = 0;
+  inspectTime(0);
+  setStatus(
+    `Trajectory calculated: ${plan.samples.length.toLocaleString()} samples. ${plan.minClearance === null ? "No keep-out check requested." : "Clearance is sampled, not a continuous guarantee."}`,
+  );
+}
+function inspectTime(time) {
+  if (!plan) return;
+  const state = stateAt(plan, time);
+  showPose(state.q, "Replay / " + time.toFixed(2) + " s");
+  $("time").textContent = time.toFixed(2) + " s";
+  $("scrub").value = (1000 * time) / plan.duration;
+  const x = 40 + (1050 * time) / plan.duration;
+  $("playhead").setAttribute("d", `M${x} 12V167`);
+}
+function animation(now) {
+  if (!playing || !plan) return;
+  const time = Math.min(plan.duration, playOffset + (now - playStart) / 1000);
+  inspectTime(time);
+  if (time >= plan.duration) stopPlayback();
+  else requestAnimationFrame(animation);
+}
+function download(name, content, type = "application/json") {
+  const blob = new Blob([content], { type }),
+    url = URL.createObjectURL(blob),
     a = document.createElement("a");
   a.href = url;
   a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-$("save").onclick = () => {
-  if (ready)
-    download("reach-studio-study.json", JSON.stringify(result.model, null, 2));
+function readStudy() {
+  return {
+    format: "reach-study/v2",
+    waypoints: study.waypoints,
+    speed: Number($("speed").value),
+    acceleration: Number($("acceleration").value),
+    obstacle: { ...study.obstacle, enabled: $("obstacle").checked },
+    limits: readLimits(),
+  };
+}
+function applyStudy(next) {
+  study = next;
+  $("speed").value = study.speed;
+  $("acceleration").value = study.acceleration;
+  $("obstacle").checked = study.obstacle.enabled;
+  syncLimits();
+  waypoints();
+  scene?.setObstacle(study.obstacle);
+  showPose(study.waypoints[0]);
+  saveDraft();
+}
+
+$("joint-controls").innerHTML = HOME.map(
+  (_, i) =>
+    `<label class="joint-row">J${i + 1}<input data-joint="${i}" type="range" min="-360" max="360" step=".1" aria-label="Joint ${i + 1} angle"><output id="joint-${i}"></output></label>`,
+).join("");
+$("joint-limits").innerHTML = HOME.map(
+  (_, i) =>
+    `<label class="limit-row">J${i + 1}<input type="number" id="min-${i}" min="-360" max="360" step="any" aria-label="Joint ${i + 1} minimum"><input type="number" id="max-${i}" min="-360" max="360" step="any" aria-label="Joint ${i + 1} maximum"></label>`,
+).join("");
+$("joint-legend").innerHTML = colors
+  .map((color, i) => `<span><i class="joint-color-${i}"></i>J${i + 1}</span>`)
+  .join("");
+document.querySelectorAll("[data-joint]").forEach(
+  (input) =>
+    (input.oninput = () => {
+      invalidateSolution();
+      stopPlayback();
+      const next = [...q];
+      next[Number(input.dataset.joint)] = radians(Number(input.value));
+      showPose(next, "Manual preview");
+    }),
+);
+document.querySelectorAll(".limit-row input").forEach(
+  (input) =>
+    (input.oninput = () => {
+      invalidateSolution();
+      invalidatePlan();
+      saveDraft();
+    }),
+);
+document.querySelectorAll("[data-view]").forEach(
+  (button) =>
+    (button.onclick = () => {
+      scene?.view(button.dataset.view);
+      document
+        .querySelectorAll("[data-view]")
+        .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    }),
+);
+for (const name of ["target", "joints"])
+  $(name + "-tab").onclick = () => {
+    for (const tab of ["target", "joints"]) {
+      $(tab + "-tab").setAttribute("aria-selected", String(tab === name));
+      $(tab + "-panel").hidden = tab !== name;
+    }
+  };
+$("home").onclick = () => {
+  invalidateSolution();
+  stopPlayback();
+  showPose(HOME);
 };
-$("evidence").onclick = () => {
-  if (ready)
-    download(
-      "reach-studio-evidence.json",
-      JSON.stringify({ ...result, inspection: { selected, step } }, null, 2),
-    );
-};
-$("csv").onclick = () => {
-  if (ready)
-    download(
-      "reach-studio-replay.csv",
-      "start,sweep,error,tip_x,tip_y," +
-        result.model.links
-          .map((_, i) => "joint_" + (i + 1) + "_degrees")
-          .join(",") +
-        "\n" +
-        result.runs
-          .flatMap((run) =>
-            run.snapshots.map((s) =>
-              [
-                run.name,
-                s.iteration,
-                s.error,
-                s.points.at(-1).x,
-                s.points.at(-1).y,
-                ...s.angles,
-              ].join(","),
-            ),
-          )
-          .join("\n") +
-        "\n",
-      "text/csv",
-    );
-};
-$("svg").onclick = () => {
-  if (ready)
-    download(
-      "reach-studio-drawing.svg",
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520"><rect width="840" height="520" fill="#171b1d"/><style>text{font:10px Arial;fill:#9ba5a4}</style>' +
-        $("scene").innerHTML +
-        "</svg>",
-      "image/svg+xml",
-    );
-};
-$("open").onclick = () => $("file").click();
-let fileSeq = 0;
-$("file").onchange = async () => {
-  const file = $("file").files[0],
-    seq = ++fileSeq;
-  $("file").value = "";
-  if (!file) return;
+$("target-form").oninput = () => {
+  invalidateSolution();
   try {
-    if (file.size > 50000) throw Error("Study files must be at most 50 KB.");
-    const text = await file.text();
-    if (seq !== fileSeq) return;
-    setStudy(validate(JSON.parse(text)));
-    run();
-  } catch (e) {
-    $("error").textContent = "Could not open study: " + e.message;
+    const target = targetInputs();
+    scene?.setTarget(poseMatrix(target.xyz, target.rpy));
+  } catch {}
+};
+document.querySelectorAll("[data-target]").forEach(
+  (button) =>
+    (button.onclick = () => {
+      invalidateSolution();
+      const key = button.dataset.target,
+        target =
+          key === "outside"
+            ? { xyz: [1.8, 0, 0.5], rpy: [0, 0, 0] }
+            : matrixPose(
+                fk(
+                  key === "reach"
+                    ? [0.45, -1.2, 1.5, -1.8, -1.2, 0.4]
+                    : [-0.35, -1.7, 1.9, -1.5, -1.8, -0.4],
+                ).matrix,
+              );
+      fillTarget(target);
+      setStatus(
+        "Target selected. Solve from the currently displayed joint pose.",
+      );
+    }),
+);
+$("target-form").onsubmit = (event) => {
+  event.preventDefault();
+  invalidateSolution();
+  try {
+    const limits = readLimits();
+    validateJoints(q, limits);
+    calculate("solve", { ...targetInputs(), seed: [...q], limits });
+  } catch (error) {
+    $("error").textContent = error.message;
   }
 };
-setStudy(example());
-run();
+$("add-pose").onclick = () => {
+  if (!solution || solution.status !== "converged") return;
+  invalidatePlan();
+  study.waypoints.push([...solution.q]);
+  waypoints();
+  saveDraft();
+  $("add-pose").disabled = study.waypoints.length >= 16;
+  setStatus("Solved pose added. Recalculate the trajectory.");
+};
+$("plan").onclick = () => {
+  invalidatePlan();
+  calculate("plan", readStudy());
+};
+for (const id of ["speed", "acceleration", "obstacle"])
+  $(id).oninput = () => {
+    invalidatePlan();
+    scene?.setObstacle({ ...study.obstacle, enabled: $("obstacle").checked });
+    saveDraft();
+  };
+$("demo").onclick = () => {
+  invalidateSolution();
+  invalidatePlan();
+  applyStudy(defaultStudy());
+  calculate("plan", readStudy());
+};
+$("clear").onclick = () => {
+  invalidatePlan();
+  study.waypoints = [[...HOME]];
+  waypoints();
+  saveDraft();
+  setStatus("Sequence reset. Solve and add another pose.");
+};
+$("scrub").oninput = () => {
+  stopPlayback();
+  if (plan) inspectTime((plan.duration * Number($("scrub").value)) / 1000);
+};
+$("play").onclick = () => {
+  if (!plan) return;
+  if (playing) {
+    stopPlayback();
+    return;
+  }
+  playOffset = (plan.duration * Number($("scrub").value)) / 1000;
+  if (playOffset >= plan.duration) playOffset = 0;
+  playStart = performance.now();
+  playing = true;
+  $("play").textContent = "Ⅱ";
+  $("play").setAttribute("aria-label", "Pause motion replay");
+  requestAnimationFrame(animation);
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopPlayback();
+});
+$("cancel").onclick = () => {
+  stopCalculation();
+  setStatus("Calculation cancelled. Inputs are retained.");
+};
+$("export").onclick = async () => {
+  if (!plan) return;
+  const captured = structuredClone({
+    format: "reach-evidence/v2",
+    model: "ur5e-nominal-dh",
+    study: plan.study,
+    plan,
+    solution,
+    scope:
+      "Software-only nominal model; not a hardware command or safety certificate.",
+  });
+  const bytes = new TextEncoder().encode(JSON.stringify(captured.study));
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  captured.study_sha256 = Array.from(new Uint8Array(hash), (x) =>
+    x.toString(16).padStart(2, "0"),
+  ).join("");
+  download("reach-evidence.json", JSON.stringify(captured, null, 2));
+};
+$("csv").onclick = () => {
+  if (!plan) return;
+  const header = [
+    "time_s",
+    "segment",
+    ...HOME.map((_, i) => `q${i + 1}_rad`),
+    ...HOME.map((_, i) => `v${i + 1}_rad_s`),
+    ...HOME.map((_, i) => `a${i + 1}_rad_s2`),
+    "sampled_clearance_m",
+  ];
+  download(
+    "reach-trajectory.csv",
+    [
+      header.join(","),
+      ...plan.samples.map((s) =>
+        [
+          s.time,
+          s.segment,
+          ...s.q,
+          ...s.velocity,
+          ...s.acceleration,
+          s.clearance ?? "",
+        ].join(","),
+      ),
+    ].join("\n"),
+    "text/csv",
+  );
+};
+$("image").onclick = () => {
+  if (!scene) return;
+  const a = document.createElement("a");
+  a.href = scene.image();
+  a.download = "reach-model.png";
+  a.click();
+};
+$("open").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  stopCalculation();
+  const ticket = generation;
+  try {
+    if (file.size > 2_000_000) throw Error("Study file limit is 2 MB.");
+    const text = await file.text();
+    if (ticket !== generation) return;
+    const value = JSON.parse(text),
+      next = validateStudy(
+        value.format === "reach-evidence/v2" ? value.study : value,
+        true,
+      );
+    invalidateSolution();
+    invalidatePlan();
+    applyStudy(next);
+    if (next.waypoints.length >= 2) {
+      calculate("plan", next);
+      setStatus("Imported inputs; recalculating the result locally.");
+    } else
+      setStatus(
+        "Imported one-pose draft. Add another pose to calculate a trajectory.",
+      );
+  } catch (error) {
+    if (ticket === generation) $("error").textContent = error.message;
+  } finally {
+    $("file").value = "";
+  }
+};
+try {
+  const stored = localStorage.getItem("reach-study-v2");
+  if (stored) study = validateStudy(JSON.parse(stored), true);
+} catch {
+  setStatus("Saved draft could not be restored. The example is loaded.");
+}
+applyStudy(study);
+fillTarget(matrixPose(fk([0.45, -1.2, 1.5, -1.8, -1.2, 0.4]).matrix));
