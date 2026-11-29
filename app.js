@@ -13,12 +13,12 @@ const $ = (id) => document.getElementById(id),
   degrees = (x) => (x * 180) / Math.PI,
   radians = (x) => (x * Math.PI) / 180;
 const colors = [
-  "#a74936",
-  "#8d6b36",
-  "#316b6d",
-  "#7b5385",
-  "#5268a2",
-  "#947e66",
+  "#f3a081",
+  "#d5bc7a",
+  "#7bc5c3",
+  "#cb9bd8",
+  "#9db5ed",
+  "#cab9a8",
 ];
 let q = [...HOME],
   study = defaultStudy(),
@@ -246,7 +246,7 @@ function renderPlan(result) {
   for (let i = 0; i <= 4; i++) {
     const value = lo + (range * i) / 4,
       y = 160 - i * 35;
-    svg += `<path d="M40 ${y}H1090" stroke="#d7cfc1"/><text x="30" y="${y + 3}" text-anchor="end" font-size="9" fill="#8c7f6d">${value.toFixed(0)}</text>`;
+    svg += `<path d="M40 ${y}H1090" stroke="#494050"/><text x="30" y="${y + 3}" text-anchor="end" font-size="9" fill="#c6b7bf">${value.toFixed(0)}</text>`;
   }
   for (let joint = 0; joint < 6; joint++) {
     const stride = Math.max(1, Math.floor(plan.samples.length / 1200));
@@ -261,7 +261,7 @@ function renderPlan(result) {
     svg += `<polyline fill="none" stroke="${colors[joint]}" stroke-width="1.8" points="${points}"/>`;
   }
   svg +=
-    '<path id="playhead" d="M40 12V167" stroke="#34232b" stroke-dasharray="3 3"/>';
+    '<path id="playhead" d="M40 12V167" stroke="#f0d2cd" stroke-dasharray="3 3"/>';
   $("trajectory").innerHTML = svg;
   $("plan-verdict").className =
     plan.status === "sampled-overlap" ? "overlap" : "";

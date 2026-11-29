@@ -1,23 +1,23 @@
-✔ nominal zero pose has independently summed offsets and orthogonal orientation (1.3973ms)
-✔ Jacobian matches central position and world angular derivatives for 80 joint poses (18.9132ms)
-✔ orientation logarithm handles zero, tiny and near-pi rotations without losing sign (0.3776ms)
-✔ RPY conversion preserves the rotation at gimbal lock and ordinary poses (0.2041ms)
-✔ six-axis inverse solution meets both pose tolerances with decreasing weighted residual (1.4394ms)
-✔ local IK behavior is measured on 200 deterministic reachable nearby poses (40.6329ms)
-✔ locked intervals, unreachable targets and finite-budget outcomes remain explicit (1.7983ms)
-✔ invalid joint, target, limit and iteration contracts fail before solving (0.4345ms)
-✔ quintic endpoint derivatives and analytic extrema obey chosen limits (1.3273ms)
-✔ sampled sphere overlap is explicit and disabled checks stay null (9.0121ms)
-✔ study imports are owned, bounded and reject coercion and unknown fields (0.3005ms)
-✔ single-pose drafts persist independently while planning still needs two poses (0.1623ms)
-✔ disabled geometric evaluation and invalid replay times cannot imply clearance (0.5543ms)
-✔ recorded coordinate updates beat a dense independent angular scan (12.5942ms)
-✔ forward kinematics and analytic two-link Jacobian agree (0.1538ms)
-✔ default target is reached and all recorded sweeps obey rigid lengths and joint limits (1.3039ms)
-✔ a straight inward target reveals a plateau while alternate poses reach it (0.1853ms)
-✔ radial impossibility is a bound, joint-limit plateaus are not infeasibility proofs (1.3512ms)
-✔ 300 random chains have monotone descent and Jacobians matching finite differences (141.8137ms)
-✔ equivalent angle choices respect wide intervals and iteration limits stay explicit (0.4225ms)
+✔ nominal zero pose has independently summed offsets and orthogonal orientation (0.7783ms)
+✔ Jacobian matches central position and world angular derivatives for 80 joint poses (19.8181ms)
+✔ orientation logarithm handles zero, tiny and near-pi rotations without losing sign (0.4064ms)
+✔ RPY conversion preserves the rotation at gimbal lock and ordinary poses (0.2516ms)
+✔ six-axis inverse solution meets both pose tolerances with decreasing weighted residual (1.8407ms)
+✔ local IK behavior is measured on 200 deterministic reachable nearby poses (42.167ms)
+✔ locked intervals, unreachable targets and finite-budget outcomes remain explicit (2.4649ms)
+✔ invalid joint, target, limit and iteration contracts fail before solving (0.3787ms)
+✔ quintic endpoint derivatives and analytic extrema obey chosen limits (1.3008ms)
+✔ sampled sphere overlap is explicit and disabled checks stay null (12.0361ms)
+✔ study imports are owned, bounded and reject coercion and unknown fields (0.3941ms)
+✔ single-pose drafts persist independently while planning still needs two poses (0.1926ms)
+✔ disabled geometric evaluation and invalid replay times cannot imply clearance (0.5481ms)
+✔ recorded coordinate updates beat a dense independent angular scan (12.5971ms)
+✔ forward kinematics and analytic two-link Jacobian agree (0.1735ms)
+✔ default target is reached and all recorded sweeps obey rigid lengths and joint limits (1.5422ms)
+✔ a straight inward target reveals a plateau while alternate poses reach it (0.3128ms)
+✔ radial impossibility is a bound, joint-limit plateaus are not infeasibility proofs (1.2776ms)
+✔ 300 random chains have monotone descent and Jacobians matching finite differences (149.7387ms)
+✔ equivalent angle choices respect wide intervals and iteration limits stay explicit (0.6096ms)
 ℹ tests 20
 ℹ suites 0
 ℹ pass 20
@@ -25,4 +25,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 239.0261
+ℹ duration_ms 251.4218

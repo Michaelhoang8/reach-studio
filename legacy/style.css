@@ -1,3 +1,9 @@
+@font-face {
+  font-family: Archivo;
+  src: url("/assets/fonts/Archivo.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --bg: #171b1d;
@@ -15,7 +21,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font:
-    13px/1.55 Arial,
+    13px/1.55 Archivo,
     Helvetica,
     sans-serif;
 }
@@ -105,7 +111,7 @@ aside {
 }
 h1 {
   font:
-    29px/1.2 Georgia,
+    29px/1.2 Archivo,
     serif;
   letter-spacing: -0.6px;
   margin: 0;
@@ -174,7 +180,7 @@ input[hidden] {
 }
 .link-number {
   font:
-    italic 17px Georgia,
+    italic 17px Archivo,
     serif;
   padding-bottom: 7px;
   color: var(--accent);
@@ -268,7 +274,7 @@ input[type="range"] {
 }
 #scene text {
   font:
-    10px Arial,
+    10px Archivo,
     Helvetica,
     sans-serif;
   fill: var(--muted);
@@ -314,7 +320,7 @@ input[type="range"] {
 }
 .readout strong {
   font:
-    26px Georgia,
+    26px Archivo,
     serif;
   font-weight: 400;
   display: block;
@@ -352,7 +358,7 @@ input[type="range"] {
 }
 .alternatives h2 {
   font:
-    21px Georgia,
+    21px Archivo,
     serif;
   letter-spacing: 0;
 }
@@ -573,7 +579,7 @@ aside {
 }
 h1 {
   font:
-    600 20px Arial,
+    600 20px Archivo,
     sans-serif;
   letter-spacing: -0.4px;
 }
@@ -628,7 +634,7 @@ input:not([type="checkbox"]):not([type="range"]) {
 }
 #outcome {
   font:
-    18px Arial,
+    18px Archivo,
     sans-serif;
   margin-top: 10px;
 }
@@ -651,7 +657,7 @@ button:hover:not(:disabled) {
 }
 .alternatives h2 {
   font:
-    600 19px Arial,
+    600 19px Archivo,
     sans-serif;
 }
 #runs {

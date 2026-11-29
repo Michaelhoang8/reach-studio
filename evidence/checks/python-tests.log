@@ -12,34 +12,34 @@ test_partial_trace_or_false_residual_is_rejected (test_reference.ReferenceContra
 test_seed_and_exact_input_generation_are_enforced (test_reference.ReferenceContractTests.test_seed_and_exact_input_generation_are_enforced) ... ok
 test_time_segment_and_duration_boundaries_are_exact (test_reference.ReferenceContractTests.test_time_segment_and_duration_boundaries_are_exact) ... ok
 test_wrong_shapes_and_numeric_coercion_fail (test_reference.ReferenceContractTests.test_wrong_shapes_and_numeric_coercion_fail) ... ok
-test_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 13:14:07] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /worker.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /core.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /arm.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /motion.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /scene.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /vendor/graphics.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /assets/fonts/Archivo.ttf HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/ HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/app.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/core.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/worker.js HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /legacy/style.css HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /.git/config HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /../run.py HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /%2e%2e/run.py HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /node_modules/three/build/three.module.js HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /package-lock.json HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /scripts/verify_reference.py HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /evidence/numerical-fixture.json HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /model/provenance.json HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET /vendor/../../run.py HTTP/1.1" 404 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "HEAD / HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET / HTTP/1.1" 400 -
-127.0.0.1 - - [29/Nov/2026 13:14:07] "GET / HTTP/1.1" 400 -
+test_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 13:59:54] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /core.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /arm.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /motion.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /scene.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /vendor/graphics.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /assets/fonts/Archivo.ttf HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /legacy/ HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /legacy/app.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /legacy/core.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /legacy/worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /legacy/style.css HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /../run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /%2e%2e/run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /node_modules/three/build/three.module.js HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /package-lock.json HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /scripts/verify_reference.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /evidence/numerical-fixture.json HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /model/provenance.json HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET /vendor/../../run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET / HTTP/1.1" 400 -
+127.0.0.1 - - [29/Nov/2026 13:59:54] "GET / HTTP/1.1" 400 -
 ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 2.493s
+Ran 15 tests in 2.391s
 
 OK

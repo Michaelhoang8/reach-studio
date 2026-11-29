@@ -4,7 +4,7 @@ A six-axis kinematics and motion workbench. Set a Cartesian flange pose, inspect
 
 ![Actual converged six-axis pose](docs/screenshots/solve.jpg)
 
-Orbit the model, switch to front or top view, and export the rendered workcell. The console shows position and orientation residuals; the sequence view exposes joint curves and sampled keep-out measurements.
+The dark plum workcell uses locally bundled Archivo typography. Orbit the model, switch to front or top view, and export the rendered workcell. The console shows position and orientation residuals; the sequence view exposes joint curves and sampled keep-out measurements.
 
 ## Run
 
@@ -28,8 +28,8 @@ These are unedited captures of the running application, not UI mockups. [Capture
 
 ![Trajectory and joint curves](docs/screenshots/trajectory.jpg)
 
-| Sampled keep-out overlap | Outside-range local solve |
-| --- | --- |
+| Sampled keep-out overlap                                              | Outside-range local solve                                              |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | ![Keep-out sphere and sampled overlap](docs/screenshots/keep-out.jpg) | ![Nonconverged outside-range target](docs/screenshots/unreachable.jpg) |
 
 [3D workcell](docs/screenshots/workcell.jpg) · [Narrow-screen layout](docs/screenshots/mobile.jpg) · [Downloaded execution evidence](evidence/browser-evidence.json)

@@ -1,5 +1,5 @@
 {
-  "executed_at_utc": "2026-11-29T19:14:08.141374+00:00",
+  "executed_at_utc": "2026-11-29T19:59:54.778381+00:00",
   "platform": "Windows",
   "python": "3.13.17",
   "status": "passed",
@@ -11,7 +11,7 @@
       ],
       "exit_code": 0,
       "log": "evidence/checks/node-tests.log",
-      "log_sha256": "ae3eaf98beb671fed5ee1717060bf16639ba42f774165405eff16707815fe52c"
+      "log_sha256": "0df4db366840305e62291cfe50961af41a8d568fc5c820df305fc058abbbd7c7"
     },
     {
       "command": [
@@ -39,7 +39,7 @@
       ],
       "exit_code": 0,
       "log": "evidence/checks/independent-reference.log",
-      "log_sha256": "611bc45084ac222ec8cb66725a99e52132c32adf00173dedde165e019bd2948a"
+      "log_sha256": "2c1f5c50f6fa8679d6d6447f44fae6524104dea0e896f44a2d2d09ed7872c3df"
     },
     {
       "command": [
@@ -53,31 +53,31 @@
       ],
       "exit_code": 0,
       "log": "evidence/checks/python-tests.log",
-      "log_sha256": "34eadc10719660818f21c4fa41163f550167765bd70e8e9ce086f3b4ef29bf63"
+      "log_sha256": "eccff050414d043bfe91c00794cfdfc66da052eff3bb5e4fc8f616a9cba1148f"
     }
   ],
   "source_stable_during_checks": true,
   "source_sha256": {
     ".github/workflows/test.yml": "c749c657ece621a7b6bbe0eecea24eb4ebb854a24c0e4f5c92f24efe4e9eccf8",
-    "app.js": "29fd0b10998872d5dbace23793812c262dd76369973acac76450ce488bc565a4",
+    "app.js": "b48d749f3860ed3baa9fbe487782ccb3cb67e6ff24e9d319068c0af028c95cd5",
     "arm.js": "ecef8c229d99f718edcf04973ffb28763b3f14c3f4a26c0d504989fcafed0442",
     "core.js": "15f24e37081ba44e94ec5b00db2e1b1aa09c204cecfe472b1056cbf29287aa02",
     "index.html": "e5c1dde3e4a7ce1293aa203b7147d9904b599c73fbbccd54608413560178a4ec",
     "legacy/app.js": "8dff09426ca01c96f4c7df945b8e786525d2b8fd77072d108f7db6fbab76bc79",
     "legacy/core.js": "15f24e37081ba44e94ec5b00db2e1b1aa09c204cecfe472b1056cbf29287aa02",
     "legacy/index.html": "d562bca712b7003b0f2103f98febda7e36a8e349e3cab0bf01b00515404ba54d",
-    "legacy/style.css": "dd4d4ff437ca74c8fec5e33346c21f5adb73221b8c1b37a0a7ba872c4936e934",
+    "legacy/style.css": "52c652934b0e3a60209b221dd15fbfcdbda3f42daada4b58af1016270cb1808b",
     "legacy/worker.js": "dd524e712cfd72216edc05200e40fa228bced1d6b6d9155e01a8bfffbb4494b4",
     "motion.js": "31c23edb97b0d6aee1be54ca4bfca9376896b12f2b804d6620dc2ccaf8338a28",
     "package-lock.json": "cdec0f7fc94aa23cbd86255eb0f695e330ec178a4167215adf6813122195a100",
     "package.json": "fc4043d97110613e096ab08a61c1dd82e00a999b1fd7007d14742aced65fce0a",
     "run.py": "05bd92f2df0a7ecee795dd0ecd56a5da7b35287d02e9e9e9634eb6889fd3fedb",
-    "scene.js": "2601439657d196f9dba12f5a4af7ea0faf799f9d614586aa2c1b9222ad5592a9",
+    "scene.js": "82e4ceb5a629a13d0e2b8689f4ac7762fd3fd93067457156e2560d64dbccb4ad",
     "scripts/graphics-entry.js": "b452cde395f489febdb8dcb819a1cd56ced195c04b54b92b38e614a77e02d0bc",
     "scripts/reference-fixture.mjs": "06954b1a67c056ea2956d8f353c462f0db4e807b687e9e03872e5955bcba2735",
     "scripts/validate.py": "4595e0fdb59e83411ebce1872ad870ed6415f2364171a0e0fec42a2bbc5e4ab0",
     "scripts/verify_reference.py": "b7916dcc74ba1bb0f8f118e62456c7e555f3da25afa8e62c3b866c26c476b116",
-    "style.css": "b372746619cc8d6691f87aa0e1d42e29370bcd5526741589f710d9a85f5f8b2e",
+    "style.css": "4c4539a30fd3813868f8efa2ff3d4a997a825957dbfbfb33eb289868ddd1e704",
     "tests/arm.test.js": "274ac75ad9c3b24bbd2f80dbc06b8a61196e985a17492d6bfe9d640d9ab88485",
     "tests/core.test.js": "ff7be1cc43713c02030da4ab7c6f35cf1ab2844c8e82446d3bcf39975f7bef35",
     "tests/test_reference.py": "c9b16356396fc65d5233d068cec6c634fada7b67ecacb67175116a6e5f592bce",

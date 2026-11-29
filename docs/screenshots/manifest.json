@@ -1,60 +1,50 @@
 {
   "captured_on": "2026-11-29",
-  "review_recorded_at": "2026-11-29T19:15:42.102864+00:00",
+  "review_recorded_at": "2026-11-29T20:14:01.753718+00:00",
   "origin": "http://127.0.0.1:8897/",
-  "method": "Original JPEG bytes from CUA browser review of the working app; no compositing or editing. keep-out.jpg uses a full-page browser capture.",
-  "requested_viewports": {
-    "desktop": [
-      1440,
-      1000
-    ],
-    "mobile": [
-      390,
-      844
-    ]
-  },
+  "method": "Original unedited JPEG bytes from actual CUA browser review. Dark revision recaptured all six images. Solve, workcell, keep-out and unreachable are full-page captures.",
   "images": [
     {
       "path": "docs/screenshots/solve.jpg",
       "description": "Actual rounded Reach preset, converged in 5 updates from home: 0.002908 mm position residual and 0.000102 degrees orientation residual.",
-      "width": 1425,
-      "height": 990,
-      "sha256": "eae35cdcf8ad1dc396287f5fcf0c61bbc07f3b3e5ab2622be8a9ba87624bfbe1"
+      "width": 1265,
+      "height": 1421,
+      "sha256": "050219f863a626630f2e03b57af4d84c356169770123778c0ab041ad0636413f"
     },
     {
       "path": "docs/screenshots/trajectory.jpg",
       "description": "Default three-waypoint trajectory: 399 samples, 3.971415478191356 seconds, analytic velocity/acceleration limits.",
-      "width": 1425,
-      "height": 990,
-      "sha256": "b78fe40ed3785bcec173d1b67cffd548f3d005f2aa843c58d94aed960d37d58c"
+      "width": 1265,
+      "height": 712,
+      "sha256": "9dab2c22a9af6cdea53553f5e99e66deeb9f0cf06bfb8594f2be3de4f9025138"
     },
     {
       "path": "docs/screenshots/workcell.jpg",
-      "description": "Actual replay endpoint with optional keep-out sphere visible; right console retains the earlier inverse-solve result.",
-      "width": 1440,
-      "height": 1000,
-      "sha256": "e798e5229a84710e8ea70b6d950fb19f1b8c9681549aa2bbdcbf019b5494124a"
+      "description": "Actual replay endpoint at 3.97 seconds with optional keep-out sphere. Console retains the previous failed inverse solve independently of the trajectory.",
+      "width": 1265,
+      "height": 1794,
+      "sha256": "885534d1a7751ab5af645f0de9793f9cac6eca5c5bfb4aa1fdac8cbd4b6c6beb"
     },
     {
       "path": "docs/screenshots/keep-out.jpg",
       "description": "Full-page actual study with sphere enabled and minimum sampled clearance approximately -73.6 mm.",
-      "width": 1425,
-      "height": 1800,
-      "sha256": "00c5b88998809cc85e016f225ae90d23f0a6f2ec8640e712dfa89eeab65dc976"
+      "width": 1265,
+      "height": 1794,
+      "sha256": "a0ba6c86f315a5e86c5c817d1ef7cda61f754ce91fcd45fc144d8a1d44e8eed7"
     },
     {
       "path": "docs/screenshots/unreachable.jpg",
       "description": "Actual outside-range solve from replay endpoint, iteration limit, 993.0 mm residual; no global feasibility claim.",
-      "width": 1425,
-      "height": 990,
-      "sha256": "3d6e69a55cfbb91c5922501cb840172c6f8ede72389771d9ed807c06428d9601"
+      "width": 1265,
+      "height": 1794,
+      "sha256": "2158ca1ad49bcf51061362a5696033749054f2823f89a9d34e4c0125bd52c45e"
     },
     {
       "path": "docs/screenshots/mobile.jpg",
-      "description": "Actual default 399-sample study at a 390 x 844 requested viewport, 375 px document width; Cartesian inputs retain the prior outside-range target independently of the loaded trajectory.",
+      "description": "Actual dark 390 x 844 viewport with Archivo typography, workcell and Cartesian pose controls; the outside-range target is retained.",
       "width": 375,
       "height": 812,
-      "sha256": "fe24ec12361093d48aa3f1b19a08858c1e23373e91c68cef8a28c9ce83247e46"
+      "sha256": "fe7d8990710716232f567b5408a2d61a383c8c88ff4ee0b262a7c5f11ca5e4ec"
     }
   ],
   "checks": [
@@ -83,11 +73,36 @@
   "recording": "No local recording claimed.",
   "capture_source_sha256": {
     "index.html": "e5c1dde3e4a7ce1293aa203b7147d9904b599c73fbbccd54608413560178a4ec",
-    "style.css": "b372746619cc8d6691f87aa0e1d42e29370bcd5526741589f710d9a85f5f8b2e",
-    "app.js": "29fd0b10998872d5dbace23793812c262dd76369973acac76450ce488bc565a4",
-    "scene.js": "2601439657d196f9dba12f5a4af7ea0faf799f9d614586aa2c1b9222ad5592a9",
+    "style.css": "4c4539a30fd3813868f8efa2ff3d4a997a825957dbfbfb33eb289868ddd1e704",
+    "app.js": "b48d749f3860ed3baa9fbe487782ccb3cb67e6ff24e9d319068c0af028c95cd5",
+    "scene.js": "82e4ceb5a629a13d0e2b8689f4ac7762fd3fd93067457156e2560d64dbccb4ad",
     "arm.js": "ecef8c229d99f718edcf04973ffb28763b3f14c3f4a26c0d504989fcafed0442",
     "motion.js": "31c23edb97b0d6aee1be54ca4bfca9376896b12f2b804d6620dc2ccaf8338a28",
     "worker.js": "6cbbf671fabbcb134e64740f4cefc2d31bb2783b67dd4da8d7295456e7e92d99"
+  },
+  "viewports": {
+    "desktop_observed": [
+      1280,
+      720
+    ],
+    "mobile_observed": [
+      390,
+      844
+    ],
+    "mobile_document_width": 375
+  },
+  "visual_revision": {
+    "date": "2026-11-29",
+    "theme": "Dark plum workcell with copper joints and locally bundled Archivo",
+    "checks": [
+      "All six images recaptured after palette changes",
+      "Reach preset converges in five updates with 0.002908 mm residual",
+      "Default trajectory still has 399 samples and 3.97 seconds",
+      "Replay endpoint confirmed at 3.97 seconds",
+      "Outside-range solve from endpoint reports 993.0 mm residual and iteration limit",
+      "Mobile document remains 375px with no page overflow",
+      "No warning or error logs in final reviewed tab"
+    ],
+    "previous_functional_checks": "The original checks/downloads below remain retained evidence from earlier same-day review; engine logic is unchanged."
   }
 }

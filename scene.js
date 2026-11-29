@@ -10,9 +10,9 @@ export function createScene(host) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
-  renderer.setClearColor(0xe4e1d8);
+  renderer.setClearColor(0x1b1a23);
   renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = 1.05;
   renderer.domElement.setAttribute(
     "aria-label",
     "Interactive nominal robot model. Drag to orbit; scroll to zoom.",
@@ -20,7 +20,7 @@ export function createScene(host) {
   renderer.domElement.tabIndex = 0;
   host.append(renderer.domElement);
   const scene = new T.Scene();
-  scene.fog = new T.Fog(0xe4e1d8, 4, 8);
+  scene.fog = new T.Fog(0x1b1a23, 4, 8);
   const camera = new T.PerspectiveCamera(35, 1, 0.01, 20);
   camera.up.set(0, 0, 1);
   camera.position.set(1.2, -1.75, 1.25);
@@ -32,7 +32,7 @@ export function createScene(host) {
   controls.update();
   controls.enableDamping = false;
   controls.screenSpacePanning = false;
-  const hemisphere = new T.HemisphereLight(0xffffff, 0x695b52, 2.5);
+  const hemisphere = new T.HemisphereLight(0xffffff, 0x332537, 2.5);
   hemisphere.position.set(0, 0, 4);
   scene.add(hemisphere);
   const light = new T.DirectionalLight(0xffffff, 4);
@@ -50,12 +50,12 @@ export function createScene(host) {
   scene.add(fill);
   const ground = new T.Mesh(
     new T.PlaneGeometry(200, 200),
-    new T.MeshStandardMaterial({ color: 0xd9d4ca, roughness: 1 }),
+    new T.MeshStandardMaterial({ color: 0x22202b, roughness: 1 }),
   );
   ground.position.z = -0.025;
   ground.receiveShadow = true;
   scene.add(ground);
-  const grid = new T.GridHelper(3, 30, 0xa39c8f, 0xc4bdb1);
+  const grid = new T.GridHelper(3, 30, 0x776577, 0x393443);
   grid.rotation.x = Math.PI / 2;
   grid.position.z = -0.022;
   scene.add(grid);
@@ -70,7 +70,7 @@ export function createScene(host) {
     roughness: 0.3,
   });
   const copper = new T.MeshStandardMaterial({
-    color: 0xbe593e,
+    color: 0xc77761,
     metalness: 0.35,
     roughness: 0.32,
   });
@@ -108,7 +108,7 @@ export function createScene(host) {
   const obstacle = new T.Mesh(
     new T.SphereGeometry(1, 32, 24),
     new T.MeshStandardMaterial({
-      color: 0xc44d3e,
+      color: 0xf49a7d,
       transparent: true,
       opacity: 0.22,
       wireframe: true,
@@ -119,7 +119,7 @@ export function createScene(host) {
   const trail = new T.Line(
     new T.BufferGeometry(),
     new T.LineBasicMaterial({
-      color: 0xaf4e38,
+      color: 0xffad89,
       transparent: true,
       opacity: 0.7,
     }),
