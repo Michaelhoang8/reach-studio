@@ -44,8 +44,6 @@ Procedural meshes and 35 mm link capsules are illustrative. The optional sphere 
 
 ## Job context
 
-This independent project practices manipulator kinematics, Cartesian control and inspectable constrained motion highlighted in Mecka's [Robotics Engineer, Teleoperation role](https://jobs.ashbyhq.com/mecka.ai/56efc767-c6b0-479c-91b8-cccc124a762f), directly verified on 2026-11-29. The role lists Toronto GTA and New York, and requires real hardware experience. This repository demonstrates software methods; it does not represent employer work or satisfy that hardware experience requirement. [Source and mapping](docs/job-source.json).
-
 ## Verify
 
 Verification requires Node 22+ and Python 3.11+; CI uses Python 3.13.
@@ -83,4 +81,4 @@ Three.js 0.187.0 and esbuild 0.28.2 are pinned. [Third-party licenses](docs/DEPE
 - `scripts/verify_reference.py`: independent numerical oracle and strict fixture contract.
 - `legacy/`: the original planar CCD tool, retained with its [documentation](docs/legacy-README.md) and tests.
 
-[Architecture](docs/ARCHITECTURE.md) · [Interview notes](docs/INTERVIEW.md)
+[Architecture](docs/ARCHITECTURE.md)
