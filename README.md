@@ -42,8 +42,6 @@ The solver uses a geometric 6×6 Jacobian, SO(3) orientation error, weighted dam
 
 Procedural meshes and 35 mm link capsules are illustrative. The optional sphere test examines discrete samples; it does not establish continuous clearance, self-collision avoidance, torque feasibility or hardware safety. No robot command is produced. Joint intervals and speed limits are software study settings, not a manufacturer's operating specification.
 
-## Job context
-
 ## Verify
 
 Verification requires Node 22+ and Python 3.11+; CI uses Python 3.13.
