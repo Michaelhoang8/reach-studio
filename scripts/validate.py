@@ -108,7 +108,7 @@ def main():
         "source_stable_during_checks": stable,
         "source_sha256": before,
         "source_hash_policy": "UTF-8 source bytes normalized from CRLF to LF",
-        "browser_scope": "Separate actual CUA review; this script does not execute browser interactions.",
+        "browser_scope": "Separate actual browser review; this script does not execute browser interactions.",
     }
     (OUT / "report.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n"

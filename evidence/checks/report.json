@@ -75,7 +75,7 @@
     "scene.js": "82e4ceb5a629a13d0e2b8689f4ac7762fd3fd93067457156e2560d64dbccb4ad",
     "scripts/graphics-entry.js": "b452cde395f489febdb8dcb819a1cd56ced195c04b54b92b38e614a77e02d0bc",
     "scripts/reference-fixture.mjs": "06954b1a67c056ea2956d8f353c462f0db4e807b687e9e03872e5955bcba2735",
-    "scripts/validate.py": "4595e0fdb59e83411ebce1872ad870ed6415f2364171a0e0fec42a2bbc5e4ab0",
+    "scripts/validate.py": "a9665c4ec0921e21294659ead6b42ff3f4541cac2ca6371b1b1593977e9f86de",
     "scripts/verify_reference.py": "b7916dcc74ba1bb0f8f118e62456c7e555f3da25afa8e62c3b866c26c476b116",
     "style.css": "4c4539a30fd3813868f8efa2ff3d4a997a825957dbfbfb33eb289868ddd1e704",
     "tests/arm.test.js": "274ac75ad9c3b24bbd2f80dbc06b8a61196e985a17492d6bfe9d640d9ab88485",
@@ -86,5 +86,5 @@
     "worker.js": "6cbbf671fabbcb134e64740f4cefc2d31bb2783b67dd4da8d7295456e7e92d99"
   },
   "source_hash_policy": "UTF-8 source bytes normalized from CRLF to LF",
-  "browser_scope": "Separate actual CUA review; this script does not execute browser interactions."
+  "browser_scope": "Separate actual browser review; this script does not execute browser interactions."
 }
