@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Draw me something</title>
+<style>
+@font-face{font-family:Titan;src:url(data:font/woff2;base64,@@SHOW@@)}
+@font-face{font-family:Quicksand;font-weight:300 700;src:url(data:font/woff2;base64,@@TEXT@@)}
+:root{--door:#ffd95e;--edge:#e8b52c;--ink:#2b2a4c;--red:#ef3e4a;--blue:#1f8fe0;--green:#2fae57;--orange:#ff7f1f;--violet:#8a4fd8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--door);color:var(--ink);font:500 18px/1.5 Quicksand,sans-serif}
+.door{position:relative;border-bottom:7px solid var(--edge);box-shadow:inset 0 9px 0 #ffe693;padding:36px 0 50px}
+.door::after{content:"";position:absolute;right:26px;top:60px;bottom:60px;width:22px;max-height:360px;border-radius:12px;background:linear-gradient(90deg,#8e99a6,#fff 38%,#c9d1d9 62%,#7d8894);box-shadow:6px 7px 0 var(--edge)}
+.wrap{max-width:1230px;margin:0 auto;padding:0 74px 0 34px}
+h1{margin:0 0 6px;font:400 clamp(40px,6.6vw,88px)/1 Titan,sans-serif;display:flex;flex-wrap:wrap;gap:.06em .34em}
+h1 span{display:inline-flex}
+h1 i{font-style:normal;display:inline-block;filter:drop-shadow(0 .06em 0 rgba(43,42,76,.28))}
+h2{font:400 clamp(27px,3.1vw,40px)/1.1 Titan,sans-serif;margin:0 0 10px}
+p{max-width:60ch;margin:0 0 14px}
+.lead{font-size:21px;margin:12px 0 26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.sheet{background:#fff;padding:14px;position:relative;box-shadow:5px 7px 0 rgba(43,42,76,.18)}
+.sheet:nth-child(1){transform:rotate(-1.1deg)}.sheet:nth-child(2){transform:rotate(.9deg)}
+.sheet::before,.magnet::before{content:"";position:absolute;top:-15px;left:50%;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8d95 0 18%,var(--red) 20%);box-shadow:2px 4px 0 rgba(43,42,76,.25)}
+.sheet:nth-child(2)::before{background:radial-gradient(circle at 35% 30%,#7cc5ff 0 18%,var(--blue) 20%)}
+canvas{display:block;width:100%}
+#paper{touch-action:none;cursor:crosshair;border:2px dashed #d5d3e4}
+#robot{touch-action:pan-y;cursor:grab}
+.tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px;align-items:center}
+button{font:700 16px/1.2 Quicksand,sans-serif;color:var(--ink);border:2px solid var(--ink);background:#fff;border-radius:9px;padding:10px 14px;cursor:pointer}
+button:focus-visible,summary:focus-visible,canvas:focus-visible{outline:4px solid var(--violet);outline-offset:3px}
+.big{background:var(--ink);color:#fff;font-size:18px;padding:11px 20px}
+.crayon{width:27px;height:58px;padding:0;border-radius:13px 13px 4px 4px;background:linear-gradient(#0000 34%,rgba(255,255,255,.4) 34% 40%,#0000 40% 78%,rgba(255,255,255,.4) 78% 84%,#0000 84%) var(--c)}
+.crayon[aria-pressed=true]{transform:translateY(-11px)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:40px 0 0}
+.facts div{font-weight:600}
+.facts b{display:block;font:400 clamp(26px,3vw,40px)/1.1 Titan,sans-serif}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:46px;align-items:center}
+.magnet{background:#fff;padding:14px;position:relative;box-shadow:5px 7px 0 rgba(43,42,76,.18)}
+.magnet::before{background:radial-gradient(circle at 35% 30%,#8fe0a6 0 18%,var(--green) 20%)}
+#bend{touch-action:none;cursor:grab}
+.eight{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.eight button{padding:8px 8px 10px;border-color:#fff;border-width:4px;border-radius:0;box-shadow:4px 5px 0 rgba(43,42,76,.18)}
+.eight button[aria-pressed=true]{border-color:var(--ink)}
+.eight .bad{color:#b3202b}
+ul{padding-left:20px;margin:10px 0}li{margin:8px 0}
+summary{font-weight:700;font-size:20px;cursor:pointer}
+@media(max-width:900px){
+.wrap{padding:0 16px}.door::after{display:none}
+.pair,.split{grid-template-columns:minmax(0,1fr)}
+.facts,.eight{grid-template-columns:repeat(2,1fr)}
+.pair{gap:40px}
+}
+</style>
+</head>
+<body>
+<section class="door"><div class="wrap">
+<h1 id="title" aria-label="Draw me something"></h1>
+<p class="lead">Draw on the left. A robot arm works out how to move six motors at once and copies it.</p>
+<div class="pair">
+<div class="sheet"><canvas id="paper" width="1050" height="742" tabindex="0" aria-label="Your paper. Draw with a mouse or finger."></canvas>
+<div class="tools" id="crayons"></div>
+<div class="tools"><button data-show="house">House</button><button data-show="cat">Cat</button><button data-show="star">Star</button><button data-show="swirl">Swirl</button><button id="undo">Undo</button><button id="clear">Clear</button></div></div>
+<div class="sheet"><canvas id="robot" width="1050" height="832" role="img" aria-label="The robot arm drawing. Drag to look around."></canvas>
+<div class="tools"><button class="big" id="go">Copy it</button><button id="end">Skip to the end</button><button id="save">Save as a robot program</button></div></div>
+</div>
+<div class="facts" id="facts" aria-live="polite"></div>
+</div></section>
+<section class="door"><div class="wrap split">
+<div class="magnet"><canvas id="bend" width="1050" height="742" tabindex="0" role="application" aria-label="Paper with two dots. Drag them."></canvas></div>
+<div><h2>The easy way isn’t straight</h2>
+<p>To get from one dot to the other, the simple thing is to turn every motor evenly until they all arrive. That’s the red line.</p>
+<p id="off"></p>
+<p>To draw the blue line, the arm has to work out its joints again every 2 mm. Drag the dots around and see where the two disagree.</p></div>
+</div></section>
+<section class="door"><div class="wrap">
+<h2>Eight ways to touch one dot</h2>
+<p>Hold a finger on a table and wave your elbow about. The arm can do that too, but only in jumps. Every picture has the crayon on the same spot. Pick one and it’ll draw that way.</p>
+<div class="eight" id="eight"></div>
+</div></section>
+<section class="door"><div class="wrap split">
+<div><h2>Could it drive a real one?</h2>
+<p>The lengths are the ones Universal Robots publishes for its UR5e, an arm you’ll find in a lot of factories. “Save as a robot program” writes your drawing in the language that arm reads.</p>
+<p>It hasn’t been tried on a real arm. Run it in the maker’s simulator first.</p></div>
+<details open><summary>Good to know</summary><ul>
+<li>Working backwards from the crayon to the joints is called inverse kinematics. Here it’s solved exactly, not by guessing and improving.</li>
+<li>The crayon always points straight down. Let it lean and there are endless ways to reach a dot.</li>
+<li>Top speeds are 25 cm a second for the crayon and half a turn a second for each motor. It slows for corners.</li>
+<li>It knows about the table, but not about bumping into itself.</li>
+</ul></details>
+</div></section>
+<script type="module">
+@@CODE@@
+</script>
+</body>
+</html>

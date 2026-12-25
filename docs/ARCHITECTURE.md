@@ -10,4 +10,4 @@ Evidence exports clone the current completed result before asynchronous SHA-256 
 
 The numerical engine has no dependency on DOM or Three.js. A worker performs bounded calculations; the main thread renders. WebGL failure leaves numerical controls usable and disables image export. The original planar implementation remains under /legacy/ and keeps its own pure engine tests.
 
-Runtime assets are bundled locally. Three.js and Archivo retain upstream license files. No telemetry, uploads, paid services, hardware access or user account is needed.
+Runtime assets are bundled locally. Three.js, Titan One and Quicksand retain upstream license files. No telemetry, uploads, paid services, hardware access or user account is needed.

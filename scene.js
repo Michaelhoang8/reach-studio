@@ -10,8 +10,8 @@ export function createScene(host) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
-  renderer.setClearColor(0x1b1a23);
-  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.setClearColor(0xd9f1ea);
+  renderer.toneMapping = T.NoToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.domElement.setAttribute(
     "aria-label",
@@ -20,7 +20,7 @@ export function createScene(host) {
   renderer.domElement.tabIndex = 0;
   host.append(renderer.domElement);
   const scene = new T.Scene();
-  scene.fog = new T.Fog(0x1b1a23, 4, 8);
+  scene.fog = new T.Fog(0xd9f1ea, 4, 8);
   const camera = new T.PerspectiveCamera(35, 1, 0.01, 20);
   camera.up.set(0, 0, 1);
   camera.position.set(1.2, -1.75, 1.25);
@@ -32,10 +32,10 @@ export function createScene(host) {
   controls.update();
   controls.enableDamping = false;
   controls.screenSpacePanning = false;
-  const hemisphere = new T.HemisphereLight(0xffffff, 0x332537, 2.5);
+  const hemisphere = new T.HemisphereLight(0xffffff, 0xf3d9b8, 1.7);
   hemisphere.position.set(0, 0, 4);
   scene.add(hemisphere);
-  const light = new T.DirectionalLight(0xffffff, 4);
+  const light = new T.DirectionalLight(0xffffff, 1.9);
   light.position.set(1, -2, 3);
   light.castShadow = true;
   light.shadow.mapSize.set(2048, 2048);
@@ -45,33 +45,33 @@ export function createScene(host) {
   light.shadow.camera.bottom = -2;
   light.shadow.normalBias = 0.015;
   scene.add(light);
-  const fill = new T.DirectionalLight(0xffba91, 1.2);
+  const fill = new T.DirectionalLight(0xffffff, 0.5);
   fill.position.set(-2, 1, 1);
   scene.add(fill);
   const ground = new T.Mesh(
     new T.PlaneGeometry(200, 200),
-    new T.MeshStandardMaterial({ color: 0x22202b, roughness: 1 }),
+    new T.MeshStandardMaterial({ color: 0xf3b37a, roughness: 1 }),
   );
   ground.position.z = -0.025;
   ground.receiveShadow = true;
   scene.add(ground);
-  const grid = new T.GridHelper(3, 30, 0x776577, 0x393443);
+  const grid = new T.GridHelper(3, 30, 0xc77f3f, 0xe09a5c);
   grid.rotation.x = Math.PI / 2;
   grid.position.z = -0.022;
   scene.add(grid);
   const ceramic = new T.MeshStandardMaterial({
-    color: 0xeae5d9,
-    metalness: 0.35,
-    roughness: 0.28,
+    color: 0xf4f7fc,
+    metalness: 0,
+    roughness: 0.6,
   });
   const dark = new T.MeshStandardMaterial({
-    color: 0x394249,
-    metalness: 0.7,
+    color: 0x1f8fe0,
+    metalness: 0,
     roughness: 0.3,
   });
   const copper = new T.MeshStandardMaterial({
-    color: 0xc77761,
-    metalness: 0.35,
+    color: 0xef3e4a,
+    metalness: 0,
     roughness: 0.32,
   });
   const base = new T.Mesh(new T.CylinderGeometry(0.12, 0.15, 0.1, 64), dark);
@@ -108,7 +108,7 @@ export function createScene(host) {
   const obstacle = new T.Mesh(
     new T.SphereGeometry(1, 32, 24),
     new T.MeshStandardMaterial({
-      color: 0xf49a7d,
+      color: 0xef3e4a,
       transparent: true,
       opacity: 0.22,
       wireframe: true,
@@ -119,7 +119,7 @@ export function createScene(host) {
   const trail = new T.Line(
     new T.BufferGeometry(),
     new T.LineBasicMaterial({
-      color: 0xffad89,
+      color: 0xef3e4a,
       transparent: true,
       opacity: 0.7,
     }),

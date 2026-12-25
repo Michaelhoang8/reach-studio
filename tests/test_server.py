@@ -19,7 +19,8 @@ class StaticServerTests(unittest.TestCase):
                 ("/motion.js", 200),
                 ("/scene.js", 200),
                 ("/vendor/graphics.js", 200),
-                ("/assets/fonts/Archivo.ttf", 200),
+                ("/assets/fonts/Titan.woff2", 200),
+                ("/assets/fonts/Quicksand.woff2", 200),
                 ("/legacy/", 200),
                 ("/legacy/app.js", 200),
                 ("/legacy/core.js", 200),
@@ -49,14 +50,21 @@ class StaticServerTests(unittest.TestCase):
                 )
                 self.assertEqual(response.headers["Cache-Control"], "no-store")
                 self.assertEqual(response.headers["X-Content-Type-Options"], "nosniff")
-                if path.endswith(".ttf"):
+                if path.endswith(".woff2"):
                     self.assertTrue(
-                        response.headers["Content-Type"].startswith("font/ttf")
+                        response.headers["Content-Type"].startswith("font/woff2")
                     )
-                    self.assertEqual(body[:4], b"\x00\x01\x00\x00")
+                    self.assertEqual(body[:4], b"wOF2")
                 if expected == 200:
                     self.assertTrue(body)
                 connection.close()
+            connection = HTTPConnection(*server.server_address, timeout=3)
+            connection.request("GET", "/pen/")
+            response = connection.getresponse()
+            self.assertIn(b"Draw me something", response.read())
+            policy = response.headers["Content-Security-Policy"]
+            self.assertIn("default-src 'none'", policy)
+            connection.close()
             connection = HTTPConnection(*server.server_address, timeout=3)
             connection.request("HEAD", "/")
             response = connection.getresponse()

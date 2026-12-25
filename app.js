@@ -13,12 +13,12 @@ const $ = (id) => document.getElementById(id),
   degrees = (x) => (x * 180) / Math.PI,
   radians = (x) => (x * Math.PI) / 180;
 const colors = [
-  "#f3a081",
-  "#d5bc7a",
-  "#7bc5c3",
-  "#cb9bd8",
-  "#9db5ed",
-  "#cab9a8",
+  "#2b2a4c",
+  "#ff7f1f",
+  "#1f8fe0",
+  "#2fae57",
+  "#8a4fd8",
+  "#ef3e4a",
 ];
 let q = [...HOME],
   study = defaultStudy(),
@@ -53,7 +53,7 @@ function stopCalculation() {
   $("cancel").hidden = true;
   $("solve").disabled = false;
   $("plan").disabled = false;
-  $("calculation-state").textContent = "READY";
+  $("calculation-state").textContent = "Ready";
 }
 function invalidateSolution() {
   stopCalculation();
@@ -61,7 +61,7 @@ function invalidateSolution() {
   $("add-pose").disabled = true;
   $("position-error").innerHTML = "—<small>mm</small>";
   $("orientation-error").textContent = "—";
-  $("solver-outcome").textContent = "Target or seed changed";
+  $("solver-outcome").textContent = "Changed. Work it out again.";
   $("solver-trace").replaceChildren();
   $("solver-detail").replaceChildren();
 }
@@ -137,11 +137,11 @@ function saveDraft() {
 }
 function waypoints() {
   $("waypoint-count").textContent =
-    `${study.waypoints.length} ${study.waypoints.length === 1 ? "POSE" : "POSES"}`;
+    `${study.waypoints.length} ${study.waypoints.length === 1 ? "pose" : "poses"}`;
   $("waypoints").innerHTML = study.waypoints
     .map(
       (values, i) =>
-        `<article class="waypoint"><span>${String(i + 1).padStart(2, "0")}</span><strong>${i === 0 ? "Start pose" : "Waypoint " + i}</strong><code>${values
+        `<article class="waypoint"><span>${String(i + 1).padStart(2, "0")}</span><strong>${i === 0 ? "Start" : "Pose " + (i + 1)}</strong><code>${values
           .slice(0, 3)
           .map((x) => degrees(x).toFixed(1) + "°")
           .join(" / ")}<br>${values
@@ -159,7 +159,7 @@ function waypoints() {
         study.waypoints.splice(Number(button.dataset.remove), 1);
         waypoints();
         saveDraft();
-        setStatus("Sequence changed. Calculate its trajectory.");
+        setStatus("Motion changed. Plan it again.");
       }),
   );
 }
@@ -173,17 +173,17 @@ function calculate(kind, input) {
   $("cancel").hidden = false;
   $("solve").disabled = $("plan").disabled = true;
   $("calculation-state").textContent =
-    kind === "solve" ? "SOLVING" : "PLANNING";
+    kind === "solve" ? "Working it out" : "Planning";
   current.onmessage = ({ data }) => {
     if (worker !== current || data.id !== generation) return;
     current.terminate();
     worker = null;
     $("cancel").hidden = true;
     $("solve").disabled = $("plan").disabled = false;
-    $("calculation-state").textContent = "READY";
+    $("calculation-state").textContent = "Ready";
     if (data.error) {
       $("error").textContent = data.error;
-      setStatus("Calculation rejected. Inputs remain editable.");
+      setStatus("That can’t be done. Change the numbers and try again.");
       return;
     }
     if (kind === "solve") renderSolution(data.result);
@@ -193,23 +193,23 @@ function calculate(kind, input) {
     if (worker !== current) return;
     stopCalculation();
     $("error").textContent =
-      "The calculation worker failed. Inputs are retained; try again.";
+      "Something went wrong. Your numbers are still here, so try again.";
   };
   current.postMessage({ id, kind, input });
 }
 function renderSolution(result) {
   solution = result;
-  showPose(result.q, "Solver result");
+  showPose(result.q, "Worked out");
   $("position-error").innerHTML =
     (result.positionError * 1000).toPrecision(4) + "<small>mm</small>";
   $("orientation-error").textContent =
-    degrees(result.orientationError).toPrecision(3) + "° orientation";
+    degrees(result.orientationError).toPrecision(3) + "° of tilt";
   $("solver-outcome").textContent =
     result.status === "converged"
-      ? "Reached tolerance"
+      ? "Got there"
       : result.status === "stationary"
-        ? "Local stationary point"
-        : "Iteration limit";
+        ? "Stuck"
+        : "Ran out of guesses";
   const values = result.trace.map((s) => Math.log10(Math.max(s.cost, 1e-18))),
     hi = Math.max(...values),
     lo = Math.min(...values),
@@ -220,15 +220,15 @@ function renderSolution(result) {
       )
       .join(" ");
   $("solver-trace").innerHTML =
-    `<path d="M4 40H276" stroke="#654a52"/><polyline points="${points}" stroke="#edb59c" stroke-width="1.5" fill="none"/>`;
+    `<path d="M4 40H276" stroke="#c4bfdb"/><polyline points="${points}" stroke="#ef3e4a" stroke-width="1.5" fill="none"/>`;
   $("solver-detail").innerHTML =
-    `<dt>Updates</dt><dd>${result.trace.length - 1}</dd><dt>Weighted σ min</dt><dd>${result.singularValues.at(-1).toExponential(3)}</dd><dt>Condition ratio</dt><dd>${result.condition === null ? "Singular" : result.condition.toFixed(2)}</dd><dt>Orientation weight</dt><dd>0.2 m/rad</dd>`;
+    `<dt>Guesses</dt><dd>${result.trace.length - 1}</dd><dt>Smallest singular value</dt><dd>${result.singularValues.at(-1).toExponential(3)}</dd><dt>Condition number</dt><dd>${result.condition === null ? "Singular" : result.condition.toFixed(2)}</dd><dt>Tilt counts for</dt><dd>0.2 m/rad</dd>`;
   $("add-pose").disabled =
     result.status !== "converged" || study.waypoints.length >= 16;
   setStatus(
     result.status === "converged"
-      ? `Converged in ${result.trace.length - 1} updates. Add the pose to build a motion sequence.`
-      : "Local result only. Failure to converge does not prove the target is impossible.",
+      ? `Got there in ${result.trace.length - 1} guesses. Add it to the motion if you like it.`
+      : "This is as close as it got from here. Another starting pose might do better.",
   );
 }
 function renderPlan(result) {
@@ -246,7 +246,7 @@ function renderPlan(result) {
   for (let i = 0; i <= 4; i++) {
     const value = lo + (range * i) / 4,
       y = 160 - i * 35;
-    svg += `<path d="M40 ${y}H1090" stroke="#494050"/><text x="30" y="${y + 3}" text-anchor="end" font-size="9" fill="#c6b7bf">${value.toFixed(0)}</text>`;
+    svg += `<path d="M40 ${y}H1090" stroke="#e1deee"/><text x="30" y="${y + 3}" text-anchor="end" font-size="9" fill="#5b5880">${value.toFixed(0)}</text>`;
   }
   for (let joint = 0; joint < 6; joint++) {
     const stride = Math.max(1, Math.floor(plan.samples.length / 1200));
@@ -261,16 +261,16 @@ function renderPlan(result) {
     svg += `<polyline fill="none" stroke="${colors[joint]}" stroke-width="1.8" points="${points}"/>`;
   }
   svg +=
-    '<path id="playhead" d="M40 12V167" stroke="#f0d2cd" stroke-dasharray="3 3"/>';
+    '<path id="playhead" d="M40 12V167" stroke="#ef3e4a" stroke-dasharray="3 3"/>';
   $("trajectory").innerHTML = svg;
   $("plan-verdict").className =
     plan.status === "sampled-overlap" ? "overlap" : "";
   $("plan-verdict").textContent =
     plan.minClearance === null
-      ? "Keep-out check disabled"
-      : `${plan.status === "sampled-overlap" ? "SAMPLED OVERLAP" : "Sampled clearance"} · ${(plan.minClearance * 1000).toFixed(1)} mm`;
+      ? "No ball to keep out of"
+      : `${plan.status === "sampled-overlap" ? "Goes into the ball by" : "Misses the ball by"} ${Math.abs(plan.minClearance * 1000).toFixed(1)} mm`;
   $("peak-values").textContent =
-    `Peak ${Math.max(...plan.segments.map((s) => s.peakSpeed)).toFixed(3)} rad/s · ${Math.max(...plan.segments.map((s) => s.peakAcceleration)).toFixed(3)} rad/s²`;
+    `Fastest ${Math.max(...plan.segments.map((s) => s.peakSpeed)).toFixed(3)} rad/s, hardest push ${Math.max(...plan.segments.map((s) => s.peakAcceleration)).toFixed(3)} rad/s²`;
   scene?.setTrail(
     plan.samples
       .filter(
@@ -281,7 +281,7 @@ function renderPlan(result) {
   $("scrub").value = 0;
   inspectTime(0);
   setStatus(
-    `Trajectory calculated: ${plan.samples.length.toLocaleString()} samples. ${plan.minClearance === null ? "No keep-out check requested." : "Clearance is sampled, not a continuous guarantee."}`,
+    `Planned. Press play to watch it.`,
   );
 }
 function inspectTime(time) {

@@ -227,7 +227,7 @@ function render() {
       x(radius) +
       '" y2="' +
       y(offset) +
-      '" stroke="#293235"/><line x1="' +
+      '" stroke="#e1deee"/><line x1="' +
       x(offset) +
       '" y1="' +
       y(-radius) +
@@ -235,7 +235,7 @@ function render() {
       x(offset) +
       '" y2="' +
       y(radius) +
-      '" stroke="#293235"/>';
+      '" stroke="#e1deee"/>';
     if (i !== 0)
       svg +=
         '<text x="' +
@@ -253,7 +253,7 @@ function render() {
     cy +
     '" r="' +
     reach.outer * scale +
-    '" fill="none" stroke="#42504f" stroke-dasharray="3 5"/>';
+    '" fill="none" stroke="#c4bfdb" stroke-dasharray="3 5"/>';
   if (reach.inner > 0)
     svg +=
       '<circle cx="' +
@@ -262,16 +262,16 @@ function render() {
       cy +
       '" r="' +
       reach.inner * scale +
-      '" fill="#242a2c" stroke="#42504f" stroke-dasharray="3 5"/>';
+      '" fill="#ffffff" stroke="#c4bfdb" stroke-dasharray="3 5"/>';
   const points = (ps) => ps.map((p) => x(p.x) + "," + y(p.y)).join(" ");
   svg +=
     '<polyline points="' +
     points(run.snapshots[0].points) +
-    '" fill="none" stroke="#62706b" stroke-width="8" stroke-linecap="round" opacity=".2"/>';
+    '" fill="none" stroke="#5b5880" stroke-width="8" stroke-linecap="round" opacity=".2"/>';
   svg +=
     '<polyline points="' +
     points(run.snapshots.slice(0, step + 1).map((t) => t.points.at(-1))) +
-    '" fill="none" stroke="#8c9a90" stroke-width="1.5" stroke-dasharray="2 4"/>';
+    '" fill="none" stroke="#5b5880" stroke-width="1.5" stroke-dasharray="2 4"/>';
   const tip = s.points.at(-1),
     target = result.model.target;
   if ($("show-mobility").checked) {
@@ -289,7 +289,7 @@ function render() {
         (x(tip.x) + dx) +
         '" y2="' +
         (y(tip.y) + dy) +
-        '" stroke="#91bfad" stroke-width="1.2"/>';
+        '" stroke="#2fae57" stroke-width="1.2"/>';
     } else
       svg +=
         '<ellipse cx="' +
@@ -304,7 +304,7 @@ function render() {
         x(tip.x) +
         " " +
         y(tip.y) +
-        ')" fill="#91bfad22" stroke="#91bfad" stroke-width="1.2"/>';
+        ')" fill="#2fae5722" stroke="#2fae57" stroke-width="1.2"/>';
   }
   svg +=
     '<line x1="' +
@@ -315,7 +315,7 @@ function render() {
     x(target.x) +
     '" y2="' +
     y(target.y) +
-    '" stroke="#bcb5a9" stroke-dasharray="3 4"/>';
+    '" stroke="#5b5880" stroke-dasharray="3 4"/>';
   svg +=
     '<polyline class="arm" points="' +
     points(s.points) +
@@ -328,7 +328,7 @@ function render() {
       y(p.y) +
       '" r="' +
       (i === 0 ? 10 : 6) +
-      '" fill="#171b1d" stroke="#efa064" stroke-width="2"/>';
+      '" fill="#ffffff" stroke="#ef3e4a" stroke-width="2"/>';
     if (i < s.angles.length)
       svg +=
         '<text x="' +
@@ -344,7 +344,7 @@ function render() {
     x(target.x) +
     '" cy="' +
     y(target.y) +
-    '" r="11" class="target-ring" fill="none" stroke="#e5e7df" stroke-width="1.3"/><path d="M ' +
+    '" r="11" class="target-ring" fill="none" stroke="#2b2a4c" stroke-width="1.3"/><path d="M ' +
     (x(target.x) - 17) +
     " " +
     y(target.y) +
@@ -360,7 +360,7 @@ function render() {
     x(target.x) +
     " " +
     (y(target.y) + 8) +
-    ' v 9" stroke="#e5e7df"/><text x="' +
+    ' v 9" stroke="#2b2a4c"/><text x="' +
     (x(target.x) + 19) +
     '" y="' +
     (y(target.y) - 13) +
@@ -553,7 +553,7 @@ $("svg").onclick = () => {
   if (ready)
     download(
       "reach-studio-drawing.svg",
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520"><rect width="840" height="520" fill="#171b1d"/><style>text{font:10px Arial;fill:#9ba5a4}</style>' +
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 520"><rect width="840" height="520" fill="#ffffff"/><style>text{font:10px Arial;fill:#5b5880}</style>' +
         $("scene").innerHTML +
         "</svg>",
       "image/svg+xml",

@@ -29,6 +29,8 @@ def source_hashes():
         "scripts/*.mjs",
         "scripts/*.js",
         "legacy/*",
+        "pen/*.*",
+        "pen/page/*.*",
         "vendor/*.js",
         ".github/workflows/*.yml",
     ):

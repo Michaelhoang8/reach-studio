@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-11-29T19:59:52.139384+00:00",
+  "verified_at_utc": "2026-12-25T09:16:55.401555+00:00",
   "status": "passed",
   "poses": 500,
   "inverse_cases": 3,
@@ -7,11 +7,11 @@
   "max_absolute_errors": {
     "fk": 6.661338147750939e-16,
     "jacobian": 3.671216664002941e-10,
-    "singular_values": 4.027240763093687e-10,
+    "singular_values": 4.0272363222015883e-10,
     "trajectory": 4.551914400963142e-15
   },
   "reference": "Product of screw-axis exponentials; NumPy central derivatives/SVD; polynomial derivative evaluation",
-  "fixture_sha256": "7ad369b13a0d76f757a2e152032171ddd6666f9bc40f4db2b2b1fffdee114b0f",
+  "fixture_sha256": "d67d0d7b1517f09ac9302f330c6fd909e67fd13104661e02df41ce6223d43ca5",
   "source_sha256": {
     "arm.js": "ecef8c229d99f718edcf04973ffb28763b3f14c3f4a26c0d504989fcafed0442",
     "motion.js": "31c23edb97b0d6aee1be54ca4bfca9376896b12f2b804d6620dc2ccaf8338a28",

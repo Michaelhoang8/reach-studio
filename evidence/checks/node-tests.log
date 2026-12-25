@@ -1,28 +1,184 @@
-✔ nominal zero pose has independently summed offsets and orthogonal orientation (0.7783ms)
-✔ Jacobian matches central position and world angular derivatives for 80 joint poses (19.8181ms)
-✔ orientation logarithm handles zero, tiny and near-pi rotations without losing sign (0.4064ms)
-✔ RPY conversion preserves the rotation at gimbal lock and ordinary poses (0.2516ms)
-✔ six-axis inverse solution meets both pose tolerances with decreasing weighted residual (1.8407ms)
-✔ local IK behavior is measured on 200 deterministic reachable nearby poses (42.167ms)
-✔ locked intervals, unreachable targets and finite-budget outcomes remain explicit (2.4649ms)
-✔ invalid joint, target, limit and iteration contracts fail before solving (0.3787ms)
-✔ quintic endpoint derivatives and analytic extrema obey chosen limits (1.3008ms)
-✔ sampled sphere overlap is explicit and disabled checks stay null (12.0361ms)
-✔ study imports are owned, bounded and reject coercion and unknown fields (0.3941ms)
-✔ single-pose drafts persist independently while planning still needs two poses (0.1926ms)
-✔ disabled geometric evaluation and invalid replay times cannot imply clearance (0.5481ms)
-✔ recorded coordinate updates beat a dense independent angular scan (12.5971ms)
-✔ forward kinematics and analytic two-link Jacobian agree (0.1735ms)
-✔ default target is reached and all recorded sweeps obey rigid lengths and joint limits (1.5422ms)
-✔ a straight inward target reveals a plateau while alternate poses reach it (0.3128ms)
-✔ radial impossibility is a bound, joint-limit plateaus are not infeasibility proofs (1.2776ms)
-✔ 300 random chains have monotone descent and Jacobians matching finite differences (149.7387ms)
-✔ equivalent angle choices respect wide intervals and iteration limits stay explicit (0.6096ms)
-ℹ tests 20
-ℹ suites 0
-ℹ pass 20
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 251.4218
+TAP version 13
+# Subtest: all eight ways really hold the crayon there, and all differ
+ok 1 - all eight ways really hold the crayon there, and all differ
+  ---
+  duration_ms: 3.930829
+  type: 'test'
+  ...
+# Subtest: random poses are found again among the exact answers
+ok 2 - random poses are found again among the exact answers
+  ---
+  duration_ms: 28.634749
+  type: 'test'
+  ...
+# Subtest: it agrees with the solver that guesses and improves
+ok 3 - it agrees with the solver that guesses and improves
+  ---
+  duration_ms: 1.555072
+  type: 'test'
+  ...
+# Subtest: a drawing stays on its line, inside every speed limit, and never jumps
+ok 4 - a drawing stays on its line, inside every speed limit, and never jumps
+  ---
+  duration_ms: 60.819165
+  type: 'test'
+  ...
+# Subtest: every corner of the paper can be reached from each pose that clears the table
+ok 5 - every corner of the paper can be reached from each pose that clears the table
+  ---
+  duration_ms: 229.104865
+  type: 'test'
+  ...
+# Subtest: turning every joint evenly starts and ends right but bulges in between
+ok 6 - turning every joint evenly starts and ends right but bulges in between
+  ---
+  duration_ms: 2.664031
+  type: 'test'
+  ...
+# Subtest: small moves match the slope the Jacobian predicts
+ok 7 - small moves match the slope the Jacobian predicts
+  ---
+  duration_ms: 0.665423
+  type: 'test'
+  ...
+# Subtest: the saved program lifts between strokes and has one move per point
+ok 8 - the saved program lifts between strokes and has one move per point
+  ---
+  duration_ms: 0.546254
+  type: 'test'
+  ...
+# Subtest: the committed page is current
+ok 9 - the committed page is current
+  ---
+  duration_ms: 1.506855
+  type: 'test'
+  ...
+# Subtest: nominal zero pose has independently summed offsets and orthogonal orientation
+ok 10 - nominal zero pose has independently summed offsets and orthogonal orientation
+  ---
+  duration_ms: 2.531631
+  type: 'test'
+  ...
+# Subtest: Jacobian matches central position and world angular derivatives for 80 joint poses
+ok 11 - Jacobian matches central position and world angular derivatives for 80 joint poses
+  ---
+  duration_ms: 34.640681
+  type: 'test'
+  ...
+# Subtest: orientation logarithm handles zero, tiny and near-pi rotations without losing sign
+ok 12 - orientation logarithm handles zero, tiny and near-pi rotations without losing sign
+  ---
+  duration_ms: 0.935566
+  type: 'test'
+  ...
+# Subtest: RPY conversion preserves the rotation at gimbal lock and ordinary poses
+ok 13 - RPY conversion preserves the rotation at gimbal lock and ordinary poses
+  ---
+  duration_ms: 0.360866
+  type: 'test'
+  ...
+# Subtest: six-axis inverse solution meets both pose tolerances with decreasing weighted residual
+ok 14 - six-axis inverse solution meets both pose tolerances with decreasing weighted residual
+  ---
+  duration_ms: 2.471372
+  type: 'test'
+  ...
+# Subtest: local IK behavior is measured on 200 deterministic reachable nearby poses
+ok 15 - local IK behavior is measured on 200 deterministic reachable nearby poses
+  ---
+  duration_ms: 85.564304
+  type: 'test'
+  ...
+# Subtest: locked intervals, unreachable targets and finite-budget outcomes remain explicit
+ok 16 - locked intervals, unreachable targets and finite-budget outcomes remain explicit
+  ---
+  duration_ms: 3.077818
+  type: 'test'
+  ...
+# Subtest: invalid joint, target, limit and iteration contracts fail before solving
+ok 17 - invalid joint, target, limit and iteration contracts fail before solving
+  ---
+  duration_ms: 0.566886
+  type: 'test'
+  ...
+# Subtest: quintic endpoint derivatives and analytic extrema obey chosen limits
+ok 18 - quintic endpoint derivatives and analytic extrema obey chosen limits
+  ---
+  duration_ms: 3.644712
+  type: 'test'
+  ...
+# Subtest: sampled sphere overlap is explicit and disabled checks stay null
+ok 19 - sampled sphere overlap is explicit and disabled checks stay null
+  ---
+  duration_ms: 21.148235
+  type: 'test'
+  ...
+# Subtest: study imports are owned, bounded and reject coercion and unknown fields
+ok 20 - study imports are owned, bounded and reject coercion and unknown fields
+  ---
+  duration_ms: 0.634777
+  type: 'test'
+  ...
+# Subtest: single-pose drafts persist independently while planning still needs two poses
+ok 21 - single-pose drafts persist independently while planning still needs two poses
+  ---
+  duration_ms: 0.242088
+  type: 'test'
+  ...
+# Subtest: disabled geometric evaluation and invalid replay times cannot imply clearance
+ok 22 - disabled geometric evaluation and invalid replay times cannot imply clearance
+  ---
+  duration_ms: 1.05527
+  type: 'test'
+  ...
+# Subtest: recorded coordinate updates beat a dense independent angular scan
+ok 23 - recorded coordinate updates beat a dense independent angular scan
+  ---
+  duration_ms: 24.02766
+  type: 'test'
+  ...
+# Subtest: forward kinematics and analytic two-link Jacobian agree
+ok 24 - forward kinematics and analytic two-link Jacobian agree
+  ---
+  duration_ms: 0.23918
+  type: 'test'
+  ...
+# Subtest: default target is reached and all recorded sweeps obey rigid lengths and joint limits
+ok 25 - default target is reached and all recorded sweeps obey rigid lengths and joint limits
+  ---
+  duration_ms: 1.866669
+  type: 'test'
+  ...
+# Subtest: a straight inward target reveals a plateau while alternate poses reach it
+ok 26 - a straight inward target reveals a plateau while alternate poses reach it
+  ---
+  duration_ms: 2.417951
+  type: 'test'
+  ...
+# Subtest: radial impossibility is a bound, joint-limit plateaus are not infeasibility proofs
+ok 27 - radial impossibility is a bound, joint-limit plateaus are not infeasibility proofs
+  ---
+  duration_ms: 2.629989
+  type: 'test'
+  ...
+# Subtest: 300 random chains have monotone descent and Jacobians matching finite differences
+ok 28 - 300 random chains have monotone descent and Jacobians matching finite differences
+  ---
+  duration_ms: 416.020972
+  type: 'test'
+  ...
+# Subtest: equivalent angle choices respect wide intervals and iteration limits stay explicit
+ok 29 - equivalent angle choices respect wide intervals and iteration limits stay explicit
+  ---
+  duration_ms: 1.037687
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1121.718273

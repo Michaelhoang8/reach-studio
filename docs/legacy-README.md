@@ -4,8 +4,6 @@ Preserved documentation for the original planar tool, now served at `/legacy/`. 
 
 A planar robotics workbench for joint-limited inverse kinematics. Place a target, compare four starting poses, replay cyclic coordinate descent, and inspect the position Jacobian and local velocity ellipse. The app distinguishes reaching tolerance, stalling, exhausting the iteration budget, and failing a radial reach bound.
 
-![Planar inverse-kinematics studio](workbench.png)
-
 The drawing board keeps configuration in a right-hand rail and compares each starting pose with a tip-error sparkline (independently scaled). The target marker has a subtle opacity pulse, disabled for reduced motion. SVG exports retain the arm gradient and exact inspected geometry.
 
 ## Run
@@ -27,8 +25,6 @@ Open http://127.0.0.1:8000/legacy/. Python 3.10+ serves an allowlist of static a
 - Save/open study JSON; export every attempt, per-joint update, and snapshot as evidence; export replay CSV or the inspected SVG drawing.
 
 [Default study](example.json) · [Straight-arm study](straight-arm.json)
-
-![Straight-arm plateau](plateau.png)
 
 ## Solver contract
 

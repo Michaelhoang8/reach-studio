@@ -1,7 +1,7 @@
 {
-  "executed_at_utc": "2026-11-29T19:59:54.778381+00:00",
-  "platform": "Windows",
-  "python": "3.13.17",
+  "executed_at_utc": "2026-12-25T09:16:58.737298+00:00",
+  "platform": "Linux",
+  "python": "3.13.18",
   "status": "passed",
   "commands": [
     {
@@ -11,17 +11,17 @@
       ],
       "exit_code": 0,
       "log": "evidence/checks/node-tests.log",
-      "log_sha256": "0df4db366840305e62291cfe50961af41a8d568fc5c820df305fc058abbbd7c7"
+      "log_sha256": "f139fce68e2ff8bcbb8044c91dbac3097e5535f7c92872afb9713921378826ba"
     },
     {
       "command": [
-        "npm.cmd",
+        "npm",
         "run",
         "check"
       ],
       "exit_code": 0,
       "log": "evidence/checks/syntax.log",
-      "log_sha256": "065b1326c922dec1dd610f140d7004be3deda40c31ff5ba97fef235ded03abc1"
+      "log_sha256": "86f8c568eead0096bb7534ceb1c6fae7f266614bbdd617e1eba24dbee2937fd4"
     },
     {
       "command": [
@@ -39,7 +39,7 @@
       ],
       "exit_code": 0,
       "log": "evidence/checks/independent-reference.log",
-      "log_sha256": "2c1f5c50f6fa8679d6d6447f44fae6524104dea0e896f44a2d2d09ed7872c3df"
+      "log_sha256": "22dbfafbffcd32f74f673379f11ef48f8bcaa0f479e326937c6b86fc697984cd"
     },
     {
       "command": [
@@ -53,35 +53,46 @@
       ],
       "exit_code": 0,
       "log": "evidence/checks/python-tests.log",
-      "log_sha256": "eccff050414d043bfe91c00794cfdfc66da052eff3bb5e4fc8f616a9cba1148f"
+      "log_sha256": "03dfbe814f7d957fabb693b8b496ddf54e8f7cdfd9f3a2eb6c7296a6ab88e666"
     }
   ],
   "source_stable_during_checks": true,
   "source_sha256": {
     ".github/workflows/test.yml": "c749c657ece621a7b6bbe0eecea24eb4ebb854a24c0e4f5c92f24efe4e9eccf8",
-    "app.js": "b48d749f3860ed3baa9fbe487782ccb3cb67e6ff24e9d319068c0af028c95cd5",
+    "app.js": "9ff808c14897fa2c2a3998d1a3194dc5a82c80de2ef5cddf271c977b388232a9",
     "arm.js": "ecef8c229d99f718edcf04973ffb28763b3f14c3f4a26c0d504989fcafed0442",
     "core.js": "15f24e37081ba44e94ec5b00db2e1b1aa09c204cecfe472b1056cbf29287aa02",
-    "index.html": "e5c1dde3e4a7ce1293aa203b7147d9904b599c73fbbccd54608413560178a4ec",
-    "legacy/app.js": "8dff09426ca01c96f4c7df945b8e786525d2b8fd77072d108f7db6fbab76bc79",
+    "index.html": "16d5f29268ab21226fd3e79626600300cd586826176db320e35ac92d6819fc19",
+    "legacy/app.js": "32d37e0a1c93b0204c0393141cf8b8a185d5ec0ff4438537e30ae2a37eaa240e",
     "legacy/core.js": "15f24e37081ba44e94ec5b00db2e1b1aa09c204cecfe472b1056cbf29287aa02",
-    "legacy/index.html": "d562bca712b7003b0f2103f98febda7e36a8e349e3cab0bf01b00515404ba54d",
-    "legacy/style.css": "52c652934b0e3a60209b221dd15fbfcdbda3f42daada4b58af1016270cb1808b",
+    "legacy/index.html": "52516ba7a8a2ceb13b6e46590e6a605c0018f3d8bd845f1f91d70145101bb8ca",
+    "legacy/style.css": "54ee4f27946d34e21046d517c2d04bf5ad0f9eb163e0235f8516dde44b2bfa91",
     "legacy/worker.js": "dd524e712cfd72216edc05200e40fa228bced1d6b6d9155e01a8bfffbb4494b4",
     "motion.js": "31c23edb97b0d6aee1be54ca4bfca9376896b12f2b804d6620dc2ccaf8338a28",
     "package-lock.json": "cdec0f7fc94aa23cbd86255eb0f695e330ec178a4167215adf6813122195a100",
-    "package.json": "fc4043d97110613e096ab08a61c1dd82e00a999b1fd7007d14742aced65fce0a",
-    "run.py": "05bd92f2df0a7ecee795dd0ecd56a5da7b35287d02e9e9e9634eb6889fd3fedb",
-    "scene.js": "82e4ceb5a629a13d0e2b8689f4ac7762fd3fd93067457156e2560d64dbccb4ad",
+    "package.json": "fd211b9971878bce4a3a0387c212a06f4d0bb05f0f11300021175a4cb2a45f72",
+    "pen/build.mjs": "58c4592253170c775b097d4ad6ce0f7d9918e94f20e80f6e872821c23b247e17",
+    "pen/index.html": "7fe9058b443597bc6a42b52fffd103f6ce7ec3e24cb79056dd4118907259cf79",
+    "pen/package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+    "pen/page/Quicksand-OFL.txt": "f44e4e5dd4655efc07bc9a843a3d2448e45d2e389960b5c44be83d079bb28ae7",
+    "pen/page/Quicksand.woff2": "f5966029e3ad73f9d5604ab090397c8e854d11a5a2fcc7470676ed9e719cb2d7",
+    "pen/page/Titan-OFL.txt": "0f84a55e44575db68f43fe728c8a0661e12678f3e2d9d38fa40aa2a71bb2e165",
+    "pen/page/Titan.woff2": "2f15f138af309ad659b62246999cccc2da21759ec8619d7e6ea759e8eb5a7a53",
+    "pen/page/page.js": "b97ed51d8f3c47362c8a98094d9d7874378e3327fcd568417d6f69842f522b8a",
+    "pen/page/source.html": "23a3099c75cb3f334a6c4c3e921cfde03ed84cecd0646b1583e63995c3e7c2a0",
+    "pen/reach.js": "7438358e562e57f8b22bbc438f12e9e9563ecce7d6f6d217b0cf58157f32527b",
+    "pen/reach.test.js": "f1b75cf0d2a01da96dcddd0328a68694d48fac432bedcc0b0f096cc8fb06b684",
+    "run.py": "7328b98720f3affd3742beffb5bf2c6803dfe58fb00627e017b256d4a2322a54",
+    "scene.js": "123357d84454f805f3f0af31508e98e663a3f57d10881379d5f37200e1a19f70",
     "scripts/graphics-entry.js": "b452cde395f489febdb8dcb819a1cd56ced195c04b54b92b38e614a77e02d0bc",
     "scripts/reference-fixture.mjs": "06954b1a67c056ea2956d8f353c462f0db4e807b687e9e03872e5955bcba2735",
-    "scripts/validate.py": "a9665c4ec0921e21294659ead6b42ff3f4541cac2ca6371b1b1593977e9f86de",
+    "scripts/validate.py": "7bdeadd0cfccac6c9676b885904b9036130b564445e31a7b6a4f0d1740598ce0",
     "scripts/verify_reference.py": "b7916dcc74ba1bb0f8f118e62456c7e555f3da25afa8e62c3b866c26c476b116",
-    "style.css": "4c4539a30fd3813868f8efa2ff3d4a997a825957dbfbfb33eb289868ddd1e704",
+    "style.css": "01011de9abff1b1c1b15563e1ee8a510d31c72c857e1e57ce9180648bbc551bf",
     "tests/arm.test.js": "274ac75ad9c3b24bbd2f80dbc06b8a61196e985a17492d6bfe9d640d9ab88485",
     "tests/core.test.js": "ff7be1cc43713c02030da4ab7c6f35cf1ab2844c8e82446d3bcf39975f7bef35",
     "tests/test_reference.py": "c9b16356396fc65d5233d068cec6c634fada7b67ecacb67175116a6e5f592bce",
-    "tests/test_server.py": "8d729eea301193c12bdb5e1796716e5306977d9c080af07c0459aa3e697abde9",
+    "tests/test_server.py": "c4213d277e130abf05e95fbf94cddb9c4dcff714e1dcd242da321abbed6e8d90",
     "vendor/graphics.js": "86a852f22bf981c8f025b4c23c1e860f9cac24b01af2046f7d1f19975091b4d1",
     "worker.js": "6cbbf671fabbcb134e64740f4cefc2d31bb2783b67dd4da8d7295456e7e92d99"
   },

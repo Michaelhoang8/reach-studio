@@ -1,7 +1,9 @@
 * text=auto eol=lf
 *.jpg binary
 *.png binary
-*.ttf binary
+*.woff2 binary
+*.webp binary
+pen/page/*OFL.txt -text -whitespace
 assets/fonts/*-OFL.txt -text -whitespace
 vendor/graphics.js linguist-generated=true -whitespace
 vendor/THREE-LICENSE.txt -text -whitespace

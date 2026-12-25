@@ -10,7 +10,12 @@ ASSETS = {'/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 't
           '/app.js': ('app.js', 'text/javascript'), '/core.js': ('core.js', 'text/javascript')}
 for name in ('arm.js', 'motion.js', 'scene.js', 'vendor/graphics.js'):
     ASSETS['/' + name] = (name, 'text/javascript')
-ASSETS['/assets/fonts/Archivo.ttf'] = ('assets/fonts/Archivo.ttf', 'font/ttf')
+for name in ('Titan', 'Quicksand'):
+    ASSETS[f'/assets/fonts/{name}.woff2'] = (f'assets/fonts/{name}.woff2', 'font/woff2')
+ASSETS['/pen/'] = ('pen/index.html', 'text/html')
+# The drawing page is one file with its fonts and code inside. It loads nothing.
+CLOSED = "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src 'none'"
+ONE_FILE = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; frame-ancestors 'none'; base-uri 'none'"
 ASSETS['/legacy/'] = ('legacy/index.html', 'text/html')
 for name, mime in [('app.js', 'text/javascript'), ('core.js', 'text/javascript'), ('worker.js', 'text/javascript'), ('style.css', 'text/css')]:
     ASSETS['/legacy/' + name] = ('legacy/' + name, mime)
@@ -28,7 +33,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src 'none'")
+        self.send_header('Content-Security-Policy', ONE_FILE if asset == ASSETS['/pen/'] else CLOSED)
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(body)

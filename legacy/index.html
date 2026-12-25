@@ -7,16 +7,14 @@
       name="description"
       content="A planar robotics studio for joint-limited inverse kinematics, starting-pose comparisons, and Jacobian inspection."
     />
-    <title>Reach Studio</title>
+    <title>Flat arm</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
   </head>
   <body>
     <header>
       <div class="brand">
-        <span aria-hidden="true">⌁</span> REACH<span class="studio"
-          >STUDIO</span
-        >
+        <a href="/">Flat arm</a>
       </div>
 
       <div class="header-actions">
@@ -30,12 +28,12 @@
       <div class="workbench">
         <aside>
           <div class="section-title">
-            <h1>Arm configuration</h1>
-            <p>Planar inverse kinematics</p>
+            <h1>The arm</h1>
+            <p>Every joint turns in one flat plane</p>
           </div>
           <form id="controls">
             <div class="label-row">
-              <h2>01 / Target</h2>
+              <h2>Target</h2>
               <span>length units</span>
             </div>
             <div class="pair">
@@ -62,7 +60,7 @@
               Shift + arrow by 1.
             </p>
             <div class="label-row">
-              <h2>02 / The arm</h2>
+              <h2>The arm</h2>
               <span
                 ><button
                   id="remove"
@@ -112,12 +110,12 @@
             <p id="error" role="alert"></p>
           </form>
           <div class="small-note">
-            Position only. No collision, dynamics, or hardware control.
+            Only where the tip goes. No weight, forces or real motors.
           </div>
         </aside>
         <section class="canvas-panel" aria-label="Arm workspace">
           <div class="canvas-top">
-            <span id="run-label">YOUR POSE</span
+            <span id="run-label">Your pose</span
             ><label
               ><input id="show-mobility" type="checkbox" /> Velocity
               ellipse</label
@@ -136,12 +134,12 @@
             ><span><i class="gray"></i> initial pose / tip trail</span>
           </div>
           <div class="readout">
-            <div><span>Tip error</span><strong id="tip-error">—</strong></div>
+            <div><span>Off by</span><strong id="tip-error">—</strong></div>
             <div>
-              <span>Solver outcome</span><strong id="outcome">—</strong>
+              <span>Did it get there</span><strong id="outcome">—</strong>
             </div>
             <div>
-              <span>Replay sweep</span><strong id="iteration">—</strong>
+              <span>Try</span><strong id="iteration">—</strong>
             </div>
           </div>
           <div class="transport">
